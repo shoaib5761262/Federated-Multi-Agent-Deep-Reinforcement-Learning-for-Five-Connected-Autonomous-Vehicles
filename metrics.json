@@ -1,0 +1,4218 @@
+{
+  "config": {
+    "num_vehicles": 5,
+    "world_size": 100.0,
+    "num_obstacles": 8,
+    "obstacle_radius": 4.0,
+    "vehicle_radius": 1.5,
+    "goal_radius": 3.0,
+    "min_start_goal_distance": 40.0,
+    "dt": 0.2,
+    "max_speed": 8.0,
+    "max_accel": 2.0,
+    "max_yaw_rate": 0.8,
+    "num_rays": 16,
+    "sensor_range": 20.0,
+    "max_steps": 250,
+    "hidden": 128,
+    "lr": 0.0005,
+    "gamma": 0.98,
+    "batch_size": 64,
+    "buffer_size": 30000,
+    "learning_starts": 500,
+    "train_every": 2,
+    "target_update_steps": 400,
+    "eps_start": 1.0,
+    "eps_end": 0.05,
+    "eps_decay_rounds": 30,
+    "rounds": 60,
+    "episodes_per_round": 3,
+    "eval_every": 5,
+    "eval_episodes": 20,
+    "final_eval_episodes": 40,
+    "dp_clip": 1.0,
+    "dp_noise_multiplier": 0.02
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "final": [
+    {
+      "mode": "fedavg",
+      "seed": 0,
+      "best_round": 45,
+      "success_rate": 0.71,
+      "collision_rate": 0.29,
+      "timeout_rate": 0.0,
+      "mean_return": 55.48149147979173,
+      "mean_steps_to_goal": 51.028169014084504,
+      "collision_with_obstacle": 0.035,
+      "collision_with_vehicle": 0.25,
+      "collision_with_wall": 0.005,
+      "vehicle_episodes": 200
+    },
+    {
+      "mode": "fedavg",
+      "seed": 1,
+      "best_round": 50,
+      "success_rate": 0.775,
+      "collision_rate": 0.225,
+      "timeout_rate": 0.0,
+      "mean_return": 61.10367128511396,
+      "mean_steps_to_goal": 50.670967741935485,
+      "collision_with_obstacle": 0.025,
+      "collision_with_vehicle": 0.19,
+      "collision_with_wall": 0.01,
+      "vehicle_episodes": 200
+    },
+    {
+      "mode": "fedavg",
+      "seed": 2,
+      "best_round": 50,
+      "success_rate": 0.735,
+      "collision_rate": 0.235,
+      "timeout_rate": 0.03,
+      "mean_return": 58.88098440716007,
+      "mean_steps_to_goal": 52.673469387755105,
+      "collision_with_obstacle": 0.045,
+      "collision_with_vehicle": 0.19,
+      "collision_with_wall": 0.0,
+      "vehicle_episodes": 200
+    },
+    {
+      "mode": "dp_fedavg",
+      "seed": 0,
+      "best_round": 55,
+      "success_rate": 0.79,
+      "collision_rate": 0.21,
+      "timeout_rate": 0.0,
+      "mean_return": 60.95410416701572,
+      "mean_steps_to_goal": 51.18987341772152,
+      "collision_with_obstacle": 0.07,
+      "collision_with_vehicle": 0.14,
+      "collision_with_wall": 0.0,
+      "vehicle_episodes": 200
+    },
+    {
+      "mode": "dp_fedavg",
+      "seed": 1,
+      "best_round": 40,
+      "success_rate": 0.68,
+      "collision_rate": 0.32,
+      "timeout_rate": 0.0,
+      "mean_return": 53.109734871936304,
+      "mean_steps_to_goal": 49.43382352941177,
+      "collision_with_obstacle": 0.09,
+      "collision_with_vehicle": 0.23,
+      "collision_with_wall": 0.0,
+      "vehicle_episodes": 200
+    },
+    {
+      "mode": "dp_fedavg",
+      "seed": 2,
+      "best_round": 40,
+      "success_rate": 0.685,
+      "collision_rate": 0.315,
+      "timeout_rate": 0.0,
+      "mean_return": 54.04078102789404,
+      "mean_steps_to_goal": 51.09489051094891,
+      "collision_with_obstacle": 0.065,
+      "collision_with_vehicle": 0.25,
+      "collision_with_wall": 0.0,
+      "vehicle_episodes": 200
+    },
+    {
+      "mode": "local",
+      "seed": 0,
+      "best_round": 60,
+      "success_rate": 0.665,
+      "collision_rate": 0.335,
+      "timeout_rate": 0.0,
+      "mean_return": 52.78836072607628,
+      "mean_steps_to_goal": 46.661654135338345,
+      "collision_with_obstacle": 0.195,
+      "collision_with_vehicle": 0.14,
+      "collision_with_wall": 0.0,
+      "vehicle_episodes": 200
+    },
+    {
+      "mode": "local",
+      "seed": 1,
+      "best_round": 55,
+      "success_rate": 0.695,
+      "collision_rate": 0.305,
+      "timeout_rate": 0.0,
+      "mean_return": 55.21634249598159,
+      "mean_steps_to_goal": 47.43884892086331,
+      "collision_with_obstacle": 0.145,
+      "collision_with_vehicle": 0.16,
+      "collision_with_wall": 0.0,
+      "vehicle_episodes": 200
+    },
+    {
+      "mode": "local",
+      "seed": 2,
+      "best_round": 50,
+      "success_rate": 0.7,
+      "collision_rate": 0.3,
+      "timeout_rate": 0.0,
+      "mean_return": 54.81081003093881,
+      "mean_steps_to_goal": 46.95,
+      "collision_with_obstacle": 0.19,
+      "collision_with_vehicle": 0.11,
+      "collision_with_wall": 0.0,
+      "vehicle_episodes": 200
+    },
+    {
+      "mode": "random",
+      "seed": 0,
+      "success_rate": 0.015,
+      "collision_rate": 0.855,
+      "timeout_rate": 0.13,
+      "mean_return": -19.532235994284765,
+      "mean_steps_to_goal": 186.0,
+      "collision_with_obstacle": 0.3,
+      "collision_with_vehicle": 0.13,
+      "collision_with_wall": 0.425,
+      "vehicle_episodes": 200
+    },
+    {
+      "mode": "random",
+      "seed": 1,
+      "success_rate": 0.015,
+      "collision_rate": 0.855,
+      "timeout_rate": 0.13,
+      "mean_return": -19.532235994284765,
+      "mean_steps_to_goal": 186.0,
+      "collision_with_obstacle": 0.3,
+      "collision_with_vehicle": 0.13,
+      "collision_with_wall": 0.425,
+      "vehicle_episodes": 200
+    },
+    {
+      "mode": "random",
+      "seed": 2,
+      "success_rate": 0.015,
+      "collision_rate": 0.855,
+      "timeout_rate": 0.13,
+      "mean_return": -19.532235994284765,
+      "mean_steps_to_goal": 186.0,
+      "collision_with_obstacle": 0.3,
+      "collision_with_vehicle": 0.13,
+      "collision_with_wall": 0.425,
+      "vehicle_episodes": 200
+    }
+  ],
+  "summary": {
+    "fedavg": {
+      "success_rate": [
+        0.7399999999999999,
+        0.026770630673681708
+      ],
+      "collision_rate": [
+        0.25,
+        0.0285773803324704
+      ],
+      "timeout_rate": [
+        0.01,
+        0.014142135623730949
+      ],
+      "mean_return": [
+        58.488715724021915,
+        2.3119447053179405
+      ],
+      "collision_with_obstacle": [
+        0.035,
+        0.00816496580927726
+      ],
+      "collision_with_vehicle": [
+        0.21,
+        0.0282842712474619
+      ],
+      "collision_with_wall": [
+        0.005,
+        0.004082482904638631
+      ],
+      "mean_steps_to_goal": [
+        51.45753538125837,
+        0.8720740864256243
+      ]
+    },
+    "dp_fedavg": {
+      "success_rate": [
+        0.7183333333333334,
+        0.050717080182343124
+      ],
+      "collision_rate": [
+        0.2816666666666667,
+        0.05071708018234313
+      ],
+      "timeout_rate": [
+        0.0,
+        0.0
+      ],
+      "mean_return": [
+        56.03487335561535,
+        3.4991270880991583
+      ],
+      "collision_with_obstacle": [
+        0.075,
+        0.010801234497346431
+      ],
+      "collision_with_vehicle": [
+        0.20666666666666667,
+        0.047842333648024406
+      ],
+      "collision_with_wall": [
+        0.0,
+        0.0
+      ],
+      "mean_steps_to_goal": [
+        50.5728624860274,
+        0.8063550692925803
+      ]
+    },
+    "local": {
+      "success_rate": [
+        0.6866666666666665,
+        0.015456030825826134
+      ],
+      "collision_rate": [
+        0.3133333333333333,
+        0.015456030825826186
+      ],
+      "timeout_rate": [
+        0.0,
+        0.0
+      ],
+      "mean_return": [
+        54.27183775099889,
+        1.0619611441905839
+      ],
+      "collision_with_obstacle": [
+        0.17666666666666667,
+        0.022484562605386744
+      ],
+      "collision_with_vehicle": [
+        0.1366666666666667,
+        0.020548046676563257
+      ],
+      "collision_with_wall": [
+        0.0,
+        0.0
+      ],
+      "mean_steps_to_goal": [
+        47.016834352067214,
+        0.32078867043998643
+      ]
+    },
+    "random": {
+      "success_rate": [
+        0.015,
+        0.0
+      ],
+      "collision_rate": [
+        0.855,
+        0.0
+      ],
+      "timeout_rate": [
+        0.13,
+        0.0
+      ],
+      "mean_return": [
+        -19.532235994284765,
+        0.0
+      ],
+      "collision_with_obstacle": [
+        0.3,
+        0.0
+      ],
+      "collision_with_vehicle": [
+        0.13,
+        0.0
+      ],
+      "collision_with_wall": [
+        0.425,
+        0.0
+      ],
+      "mean_steps_to_goal": [
+        186.0,
+        0.0
+      ]
+    }
+  },
+  "history": {
+    "fedavg_seed0": [
+      {
+        "round": 1,
+        "epsilon": 1.0,
+        "train_return": -26.27519863872148
+      },
+      {
+        "round": 2,
+        "epsilon": 0.968,
+        "train_return": -16.666262369180913
+      },
+      {
+        "round": 3,
+        "epsilon": 0.937,
+        "train_return": -10.159254880765607
+      },
+      {
+        "round": 4,
+        "epsilon": 0.905,
+        "train_return": 1.1530919516620999
+      },
+      {
+        "round": 5,
+        "epsilon": 0.873,
+        "train_return": 11.776026689905118,
+        "success_rate": 0.69,
+        "collision_rate": 0.31,
+        "timeout_rate": 0.0,
+        "mean_return": 50.4750571945445,
+        "mean_steps_to_goal": 44.56521739130435,
+        "collision_with_obstacle": 0.23,
+        "collision_with_vehicle": 0.08,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 6,
+        "epsilon": 0.842,
+        "train_return": 8.366013651173851
+      },
+      {
+        "round": 7,
+        "epsilon": 0.81,
+        "train_return": 20.999896109549443
+      },
+      {
+        "round": 8,
+        "epsilon": 0.778,
+        "train_return": 6.154870898191196
+      },
+      {
+        "round": 9,
+        "epsilon": 0.747,
+        "train_return": 19.619581997963056
+      },
+      {
+        "round": 10,
+        "epsilon": 0.715,
+        "train_return": 37.426154531678186,
+        "success_rate": 0.75,
+        "collision_rate": 0.25,
+        "timeout_rate": 0.0,
+        "mean_return": 56.42063993952659,
+        "mean_steps_to_goal": 44.52,
+        "collision_with_obstacle": 0.15,
+        "collision_with_vehicle": 0.1,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 11,
+        "epsilon": 0.683,
+        "train_return": 28.082619510777295
+      },
+      {
+        "round": 12,
+        "epsilon": 0.652,
+        "train_return": 15.718409027461894
+      },
+      {
+        "round": 13,
+        "epsilon": 0.62,
+        "train_return": 30.988897204290936
+      },
+      {
+        "round": 14,
+        "epsilon": 0.588,
+        "train_return": 49.81610863302679
+      },
+      {
+        "round": 15,
+        "epsilon": 0.557,
+        "train_return": 28.412174441632185,
+        "success_rate": 0.75,
+        "collision_rate": 0.25,
+        "timeout_rate": 0.0,
+        "mean_return": 56.31090346058321,
+        "mean_steps_to_goal": 44.56,
+        "collision_with_obstacle": 0.15,
+        "collision_with_vehicle": 0.1,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 16,
+        "epsilon": 0.525,
+        "train_return": 54.572925441665575
+      },
+      {
+        "round": 17,
+        "epsilon": 0.493,
+        "train_return": 65.12361098065351
+      },
+      {
+        "round": 18,
+        "epsilon": 0.462,
+        "train_return": 36.20456404931222
+      },
+      {
+        "round": 19,
+        "epsilon": 0.43,
+        "train_return": 54.33454027974125
+      },
+      {
+        "round": 20,
+        "epsilon": 0.398,
+        "train_return": 56.684719008626416,
+        "success_rate": 0.68,
+        "collision_rate": 0.32,
+        "timeout_rate": 0.0,
+        "mean_return": 52.12302764789624,
+        "mean_steps_to_goal": 44.6764705882353,
+        "collision_with_obstacle": 0.12,
+        "collision_with_vehicle": 0.2,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 21,
+        "epsilon": 0.367,
+        "train_return": 28.996933849683654
+      },
+      {
+        "round": 22,
+        "epsilon": 0.335,
+        "train_return": 50.61545159869517
+      },
+      {
+        "round": 23,
+        "epsilon": 0.303,
+        "train_return": 32.847934798267666
+      },
+      {
+        "round": 24,
+        "epsilon": 0.272,
+        "train_return": 69.38045445922762
+      },
+      {
+        "round": 25,
+        "epsilon": 0.24,
+        "train_return": 32.82611832446224,
+        "success_rate": 0.71,
+        "collision_rate": 0.29,
+        "timeout_rate": 0.0,
+        "mean_return": 54.468312557050524,
+        "mean_steps_to_goal": 46.88732394366197,
+        "collision_with_obstacle": 0.11,
+        "collision_with_vehicle": 0.18,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 26,
+        "epsilon": 0.208,
+        "train_return": 71.23669163604112
+      },
+      {
+        "round": 27,
+        "epsilon": 0.177,
+        "train_return": 52.55162459057755
+      },
+      {
+        "round": 28,
+        "epsilon": 0.145,
+        "train_return": 47.670183755969624
+      },
+      {
+        "round": 29,
+        "epsilon": 0.113,
+        "train_return": 50.75676357861764
+      },
+      {
+        "round": 30,
+        "epsilon": 0.082,
+        "train_return": 58.70144664029164,
+        "success_rate": 0.76,
+        "collision_rate": 0.24,
+        "timeout_rate": 0.0,
+        "mean_return": 58.38018636787732,
+        "mean_steps_to_goal": 50.21052631578947,
+        "collision_with_obstacle": 0.04,
+        "collision_with_vehicle": 0.2,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 31,
+        "epsilon": 0.05,
+        "train_return": 64.66974824640589
+      },
+      {
+        "round": 32,
+        "epsilon": 0.05,
+        "train_return": 53.82344212942892
+      },
+      {
+        "round": 33,
+        "epsilon": 0.05,
+        "train_return": 69.9296771197735
+      },
+      {
+        "round": 34,
+        "epsilon": 0.05,
+        "train_return": 57.23829467419224
+      },
+      {
+        "round": 35,
+        "epsilon": 0.05,
+        "train_return": 33.56083274817114,
+        "success_rate": 0.71,
+        "collision_rate": 0.29,
+        "timeout_rate": 0.0,
+        "mean_return": 54.967973497526984,
+        "mean_steps_to_goal": 48.29577464788732,
+        "collision_with_obstacle": 0.06,
+        "collision_with_vehicle": 0.23,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 36,
+        "epsilon": 0.05,
+        "train_return": 44.18028446934186
+      },
+      {
+        "round": 37,
+        "epsilon": 0.05,
+        "train_return": 74.69588071941786
+      },
+      {
+        "round": 38,
+        "epsilon": 0.05,
+        "train_return": 50.75147219850563
+      },
+      {
+        "round": 39,
+        "epsilon": 0.05,
+        "train_return": 59.482408285893804
+      },
+      {
+        "round": 40,
+        "epsilon": 0.05,
+        "train_return": 64.60437532712628,
+        "success_rate": 0.74,
+        "collision_rate": 0.26,
+        "timeout_rate": 0.0,
+        "mean_return": 56.56179915697605,
+        "mean_steps_to_goal": 50.945945945945944,
+        "collision_with_obstacle": 0.04,
+        "collision_with_vehicle": 0.22,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 41,
+        "epsilon": 0.05,
+        "train_return": 56.240187171287836
+      },
+      {
+        "round": 42,
+        "epsilon": 0.05,
+        "train_return": 52.07968381719354
+      },
+      {
+        "round": 43,
+        "epsilon": 0.05,
+        "train_return": 68.92050616335861
+      },
+      {
+        "round": 44,
+        "epsilon": 0.05,
+        "train_return": 60.10218101737167
+      },
+      {
+        "round": 45,
+        "epsilon": 0.05,
+        "train_return": 63.300980301884316,
+        "success_rate": 0.83,
+        "collision_rate": 0.17,
+        "timeout_rate": 0.0,
+        "mean_return": 62.86726022127725,
+        "mean_steps_to_goal": 49.59036144578313,
+        "collision_with_obstacle": 0.0,
+        "collision_with_vehicle": 0.16,
+        "collision_with_wall": 0.01,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 46,
+        "epsilon": 0.05,
+        "train_return": 47.87001436523472
+      },
+      {
+        "round": 47,
+        "epsilon": 0.05,
+        "train_return": 73.68636269455698
+      },
+      {
+        "round": 48,
+        "epsilon": 0.05,
+        "train_return": 50.7315166555966
+      },
+      {
+        "round": 49,
+        "epsilon": 0.05,
+        "train_return": 53.18103084336423
+      },
+      {
+        "round": 50,
+        "epsilon": 0.05,
+        "train_return": 53.740742944413796,
+        "success_rate": 0.72,
+        "collision_rate": 0.28,
+        "timeout_rate": 0.0,
+        "mean_return": 55.716896727769345,
+        "mean_steps_to_goal": 47.763888888888886,
+        "collision_with_obstacle": 0.03,
+        "collision_with_vehicle": 0.22,
+        "collision_with_wall": 0.03,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 51,
+        "epsilon": 0.05,
+        "train_return": 64.51977036027237
+      },
+      {
+        "round": 52,
+        "epsilon": 0.05,
+        "train_return": 55.88186586086328
+      },
+      {
+        "round": 53,
+        "epsilon": 0.05,
+        "train_return": 53.12116073057987
+      },
+      {
+        "round": 54,
+        "epsilon": 0.05,
+        "train_return": 63.8006522724211
+      },
+      {
+        "round": 55,
+        "epsilon": 0.05,
+        "train_return": 47.77767478633905,
+        "success_rate": 0.72,
+        "collision_rate": 0.28,
+        "timeout_rate": 0.0,
+        "mean_return": 54.78693819203298,
+        "mean_steps_to_goal": 50.80555555555556,
+        "collision_with_obstacle": 0.03,
+        "collision_with_vehicle": 0.25,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 56,
+        "epsilon": 0.05,
+        "train_return": 62.30736308779257
+      },
+      {
+        "round": 57,
+        "epsilon": 0.05,
+        "train_return": 54.760391301653975
+      },
+      {
+        "round": 58,
+        "epsilon": 0.05,
+        "train_return": 44.128228948812456
+      },
+      {
+        "round": 59,
+        "epsilon": 0.05,
+        "train_return": 38.72384764144663
+      },
+      {
+        "round": 60,
+        "epsilon": 0.05,
+        "train_return": 57.627677950045715,
+        "success_rate": 0.7,
+        "collision_rate": 0.3,
+        "timeout_rate": 0.0,
+        "mean_return": 54.53526656585425,
+        "mean_steps_to_goal": 51.22857142857143,
+        "collision_with_obstacle": 0.02,
+        "collision_with_vehicle": 0.28,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      }
+    ],
+    "fedavg_seed1": [
+      {
+        "round": 1,
+        "epsilon": 1.0,
+        "train_return": -17.520391283848344
+      },
+      {
+        "round": 2,
+        "epsilon": 0.968,
+        "train_return": -20.51161955032876
+      },
+      {
+        "round": 3,
+        "epsilon": 0.937,
+        "train_return": -14.51990921117734
+      },
+      {
+        "round": 4,
+        "epsilon": 0.905,
+        "train_return": 9.983314505405724
+      },
+      {
+        "round": 5,
+        "epsilon": 0.873,
+        "train_return": 8.169607244487755,
+        "success_rate": 0.63,
+        "collision_rate": 0.37,
+        "timeout_rate": 0.0,
+        "mean_return": 45.71250229725913,
+        "mean_steps_to_goal": 46.65079365079365,
+        "collision_with_obstacle": 0.29,
+        "collision_with_vehicle": 0.08,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 6,
+        "epsilon": 0.842,
+        "train_return": 10.342638587003604
+      },
+      {
+        "round": 7,
+        "epsilon": 0.81,
+        "train_return": 6.979712619067868
+      },
+      {
+        "round": 8,
+        "epsilon": 0.778,
+        "train_return": 10.119231023763616
+      },
+      {
+        "round": 9,
+        "epsilon": 0.747,
+        "train_return": 24.71621463824025
+      },
+      {
+        "round": 10,
+        "epsilon": 0.715,
+        "train_return": 10.361900698011352,
+        "success_rate": 0.64,
+        "collision_rate": 0.36,
+        "timeout_rate": 0.0,
+        "mean_return": 47.35607188200069,
+        "mean_steps_to_goal": 44.53125,
+        "collision_with_obstacle": 0.22,
+        "collision_with_vehicle": 0.14,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 11,
+        "epsilon": 0.683,
+        "train_return": 20.52689739008007
+      },
+      {
+        "round": 12,
+        "epsilon": 0.652,
+        "train_return": 25.736240892504185
+      },
+      {
+        "round": 13,
+        "epsilon": 0.62,
+        "train_return": 32.43537321276575
+      },
+      {
+        "round": 14,
+        "epsilon": 0.588,
+        "train_return": 20.50866678665237
+      },
+      {
+        "round": 15,
+        "epsilon": 0.557,
+        "train_return": 48.7098208897689,
+        "success_rate": 0.71,
+        "collision_rate": 0.29,
+        "timeout_rate": 0.0,
+        "mean_return": 53.07261463799936,
+        "mean_steps_to_goal": 44.478873239436616,
+        "collision_with_obstacle": 0.17,
+        "collision_with_vehicle": 0.12,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 16,
+        "epsilon": 0.525,
+        "train_return": 18.976518008803637
+      },
+      {
+        "round": 17,
+        "epsilon": 0.493,
+        "train_return": 41.12002499454732
+      },
+      {
+        "round": 18,
+        "epsilon": 0.462,
+        "train_return": 39.961480267338146
+      },
+      {
+        "round": 19,
+        "epsilon": 0.43,
+        "train_return": 19.36462309094301
+      },
+      {
+        "round": 20,
+        "epsilon": 0.398,
+        "train_return": 32.73144115027535,
+        "success_rate": 0.76,
+        "collision_rate": 0.24,
+        "timeout_rate": 0.0,
+        "mean_return": 56.610629873307914,
+        "mean_steps_to_goal": 45.43421052631579,
+        "collision_with_obstacle": 0.14,
+        "collision_with_vehicle": 0.1,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 21,
+        "epsilon": 0.367,
+        "train_return": 28.746287245714726
+      },
+      {
+        "round": 22,
+        "epsilon": 0.335,
+        "train_return": 37.53557699497323
+      },
+      {
+        "round": 23,
+        "epsilon": 0.303,
+        "train_return": 60.115037299013544
+      },
+      {
+        "round": 24,
+        "epsilon": 0.272,
+        "train_return": 47.21015228029961
+      },
+      {
+        "round": 25,
+        "epsilon": 0.24,
+        "train_return": 64.79665267429857,
+        "success_rate": 0.77,
+        "collision_rate": 0.23,
+        "timeout_rate": 0.0,
+        "mean_return": 57.543748774132254,
+        "mean_steps_to_goal": 46.753246753246756,
+        "collision_with_obstacle": 0.07,
+        "collision_with_vehicle": 0.16,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 26,
+        "epsilon": 0.208,
+        "train_return": 39.606072647143925
+      },
+      {
+        "round": 27,
+        "epsilon": 0.177,
+        "train_return": 54.69449416083904
+      },
+      {
+        "round": 28,
+        "epsilon": 0.145,
+        "train_return": 48.73173373801013
+      },
+      {
+        "round": 29,
+        "epsilon": 0.113,
+        "train_return": 53.796433651338646
+      },
+      {
+        "round": 30,
+        "epsilon": 0.082,
+        "train_return": 64.7647037406452,
+        "success_rate": 0.78,
+        "collision_rate": 0.22,
+        "timeout_rate": 0.0,
+        "mean_return": 57.76028867021625,
+        "mean_steps_to_goal": 51.52564102564103,
+        "collision_with_obstacle": 0.06,
+        "collision_with_vehicle": 0.16,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 31,
+        "epsilon": 0.05,
+        "train_return": 49.56097908704542
+      },
+      {
+        "round": 32,
+        "epsilon": 0.05,
+        "train_return": 62.6612722454127
+      },
+      {
+        "round": 33,
+        "epsilon": 0.05,
+        "train_return": 59.781691347807644
+      },
+      {
+        "round": 34,
+        "epsilon": 0.05,
+        "train_return": 75.77115743210321
+      },
+      {
+        "round": 35,
+        "epsilon": 0.05,
+        "train_return": 70.45730011025444,
+        "success_rate": 0.78,
+        "collision_rate": 0.22,
+        "timeout_rate": 0.0,
+        "mean_return": 58.56959406821014,
+        "mean_steps_to_goal": 50.44871794871795,
+        "collision_with_obstacle": 0.02,
+        "collision_with_vehicle": 0.2,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 36,
+        "epsilon": 0.05,
+        "train_return": 64.99778278501083
+      },
+      {
+        "round": 37,
+        "epsilon": 0.05,
+        "train_return": 59.604841453349216
+      },
+      {
+        "round": 38,
+        "epsilon": 0.05,
+        "train_return": 54.57805210254154
+      },
+      {
+        "round": 39,
+        "epsilon": 0.05,
+        "train_return": 61.11442923539628
+      },
+      {
+        "round": 40,
+        "epsilon": 0.05,
+        "train_return": 57.23313638033966,
+        "success_rate": 0.8,
+        "collision_rate": 0.19,
+        "timeout_rate": 0.01,
+        "mean_return": 60.58278261475832,
+        "mean_steps_to_goal": 50.2625,
+        "collision_with_obstacle": 0.01,
+        "collision_with_vehicle": 0.18,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 41,
+        "epsilon": 0.05,
+        "train_return": 62.83122762067554
+      },
+      {
+        "round": 42,
+        "epsilon": 0.05,
+        "train_return": 59.868258681210385
+      },
+      {
+        "round": 43,
+        "epsilon": 0.05,
+        "train_return": 55.00370936687104
+      },
+      {
+        "round": 44,
+        "epsilon": 0.05,
+        "train_return": 60.236296665513265
+      },
+      {
+        "round": 45,
+        "epsilon": 0.05,
+        "train_return": 42.54863936204152,
+        "success_rate": 0.73,
+        "collision_rate": 0.27,
+        "timeout_rate": 0.0,
+        "mean_return": 56.02047284423607,
+        "mean_steps_to_goal": 49.56164383561644,
+        "collision_with_obstacle": 0.01,
+        "collision_with_vehicle": 0.26,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 46,
+        "epsilon": 0.05,
+        "train_return": 66.84904453920511
+      },
+      {
+        "round": 47,
+        "epsilon": 0.05,
+        "train_return": 56.63874609478904
+      },
+      {
+        "round": 48,
+        "epsilon": 0.05,
+        "train_return": 58.42052773615967
+      },
+      {
+        "round": 49,
+        "epsilon": 0.05,
+        "train_return": 57.88619761649946
+      },
+      {
+        "round": 50,
+        "epsilon": 0.05,
+        "train_return": 58.68611539854367,
+        "success_rate": 0.83,
+        "collision_rate": 0.16,
+        "timeout_rate": 0.01,
+        "mean_return": 63.002285521510636,
+        "mean_steps_to_goal": 48.6144578313253,
+        "collision_with_obstacle": 0.0,
+        "collision_with_vehicle": 0.16,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 51,
+        "epsilon": 0.05,
+        "train_return": 69.73393851298994
+      },
+      {
+        "round": 52,
+        "epsilon": 0.05,
+        "train_return": 64.99003598899581
+      },
+      {
+        "round": 53,
+        "epsilon": 0.05,
+        "train_return": 55.95347392060794
+      },
+      {
+        "round": 54,
+        "epsilon": 0.05,
+        "train_return": 62.26561226512616
+      },
+      {
+        "round": 55,
+        "epsilon": 0.05,
+        "train_return": 43.25866731877904,
+        "success_rate": 0.75,
+        "collision_rate": 0.25,
+        "timeout_rate": 0.0,
+        "mean_return": 56.43996269770316,
+        "mean_steps_to_goal": 49.77333333333333,
+        "collision_with_obstacle": 0.03,
+        "collision_with_vehicle": 0.22,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 56,
+        "epsilon": 0.05,
+        "train_return": 70.86369272163138
+      },
+      {
+        "round": 57,
+        "epsilon": 0.05,
+        "train_return": 59.976164503418836
+      },
+      {
+        "round": 58,
+        "epsilon": 0.05,
+        "train_return": 50.681731210957516
+      },
+      {
+        "round": 59,
+        "epsilon": 0.05,
+        "train_return": 59.40937281252118
+      },
+      {
+        "round": 60,
+        "epsilon": 0.05,
+        "train_return": 54.90829177346702,
+        "success_rate": 0.82,
+        "collision_rate": 0.18,
+        "timeout_rate": 0.0,
+        "mean_return": 61.19582845510333,
+        "mean_steps_to_goal": 49.73170731707317,
+        "collision_with_obstacle": 0.02,
+        "collision_with_vehicle": 0.16,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      }
+    ],
+    "fedavg_seed2": [
+      {
+        "round": 1,
+        "epsilon": 1.0,
+        "train_return": -19.89335741199223
+      },
+      {
+        "round": 2,
+        "epsilon": 0.968,
+        "train_return": -7.910214201077179
+      },
+      {
+        "round": 3,
+        "epsilon": 0.937,
+        "train_return": -10.878340862926658
+      },
+      {
+        "round": 4,
+        "epsilon": 0.905,
+        "train_return": 6.679246841557323
+      },
+      {
+        "round": 5,
+        "epsilon": 0.873,
+        "train_return": 13.663876072356167,
+        "success_rate": 0.66,
+        "collision_rate": 0.34,
+        "timeout_rate": 0.0,
+        "mean_return": 49.09983030243384,
+        "mean_steps_to_goal": 46.0,
+        "collision_with_obstacle": 0.24,
+        "collision_with_vehicle": 0.1,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 6,
+        "epsilon": 0.842,
+        "train_return": 10.742970639568133
+      },
+      {
+        "round": 7,
+        "epsilon": 0.81,
+        "train_return": 11.962159876238244
+      },
+      {
+        "round": 8,
+        "epsilon": 0.778,
+        "train_return": 26.652865961633267
+      },
+      {
+        "round": 9,
+        "epsilon": 0.747,
+        "train_return": 18.103135897576188
+      },
+      {
+        "round": 10,
+        "epsilon": 0.715,
+        "train_return": 35.171511690693784,
+        "success_rate": 0.68,
+        "collision_rate": 0.32,
+        "timeout_rate": 0.0,
+        "mean_return": 50.1071076495522,
+        "mean_steps_to_goal": 44.5735294117647,
+        "collision_with_obstacle": 0.2,
+        "collision_with_vehicle": 0.12,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 11,
+        "epsilon": 0.683,
+        "train_return": 48.04259379651242
+      },
+      {
+        "round": 12,
+        "epsilon": 0.652,
+        "train_return": 44.78009349132384
+      },
+      {
+        "round": 13,
+        "epsilon": 0.62,
+        "train_return": 37.062288460865
+      },
+      {
+        "round": 14,
+        "epsilon": 0.588,
+        "train_return": 38.55433536548323
+      },
+      {
+        "round": 15,
+        "epsilon": 0.557,
+        "train_return": 52.92960300246389,
+        "success_rate": 0.66,
+        "collision_rate": 0.34,
+        "timeout_rate": 0.0,
+        "mean_return": 48.026658379076544,
+        "mean_steps_to_goal": 44.15151515151515,
+        "collision_with_obstacle": 0.22,
+        "collision_with_vehicle": 0.12,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 16,
+        "epsilon": 0.525,
+        "train_return": 40.56085690623149
+      },
+      {
+        "round": 17,
+        "epsilon": 0.493,
+        "train_return": 35.859825462785864
+      },
+      {
+        "round": 18,
+        "epsilon": 0.462,
+        "train_return": 35.37943803196152
+      },
+      {
+        "round": 19,
+        "epsilon": 0.43,
+        "train_return": 25.8323636499544
+      },
+      {
+        "round": 20,
+        "epsilon": 0.398,
+        "train_return": 37.713914257063884,
+        "success_rate": 0.71,
+        "collision_rate": 0.29,
+        "timeout_rate": 0.0,
+        "mean_return": 51.780430320058514,
+        "mean_steps_to_goal": 44.816901408450704,
+        "collision_with_obstacle": 0.21,
+        "collision_with_vehicle": 0.08,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 21,
+        "epsilon": 0.367,
+        "train_return": 33.08569993147005
+      },
+      {
+        "round": 22,
+        "epsilon": 0.335,
+        "train_return": 32.976532919798046
+      },
+      {
+        "round": 23,
+        "epsilon": 0.303,
+        "train_return": 53.28233518401782
+      },
+      {
+        "round": 24,
+        "epsilon": 0.272,
+        "train_return": 66.58331548986511
+      },
+      {
+        "round": 25,
+        "epsilon": 0.24,
+        "train_return": 54.49345574841524,
+        "success_rate": 0.78,
+        "collision_rate": 0.22,
+        "timeout_rate": 0.0,
+        "mean_return": 57.01105723692526,
+        "mean_steps_to_goal": 47.73076923076923,
+        "collision_with_obstacle": 0.16,
+        "collision_with_vehicle": 0.06,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 26,
+        "epsilon": 0.208,
+        "train_return": 61.03524502677222
+      },
+      {
+        "round": 27,
+        "epsilon": 0.177,
+        "train_return": 33.25346666943127
+      },
+      {
+        "round": 28,
+        "epsilon": 0.145,
+        "train_return": 64.86162760716398
+      },
+      {
+        "round": 29,
+        "epsilon": 0.113,
+        "train_return": 46.877880834749284
+      },
+      {
+        "round": 30,
+        "epsilon": 0.082,
+        "train_return": 43.51401320724593,
+        "success_rate": 0.74,
+        "collision_rate": 0.26,
+        "timeout_rate": 0.0,
+        "mean_return": 55.68145409482022,
+        "mean_steps_to_goal": 50.66216216216216,
+        "collision_with_obstacle": 0.1,
+        "collision_with_vehicle": 0.16,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 31,
+        "epsilon": 0.05,
+        "train_return": 56.66917347898707
+      },
+      {
+        "round": 32,
+        "epsilon": 0.05,
+        "train_return": 42.08128799122448
+      },
+      {
+        "round": 33,
+        "epsilon": 0.05,
+        "train_return": 38.54640433162761
+      },
+      {
+        "round": 34,
+        "epsilon": 0.05,
+        "train_return": 56.20027008222727
+      },
+      {
+        "round": 35,
+        "epsilon": 0.05,
+        "train_return": 61.596275809748725,
+        "success_rate": 0.79,
+        "collision_rate": 0.21,
+        "timeout_rate": 0.0,
+        "mean_return": 59.43653974593339,
+        "mean_steps_to_goal": 47.962025316455694,
+        "collision_with_obstacle": 0.05,
+        "collision_with_vehicle": 0.16,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 36,
+        "epsilon": 0.05,
+        "train_return": 43.17419565410043
+      },
+      {
+        "round": 37,
+        "epsilon": 0.05,
+        "train_return": 47.92900856319563
+      },
+      {
+        "round": 38,
+        "epsilon": 0.05,
+        "train_return": 54.330670331903576
+      },
+      {
+        "round": 39,
+        "epsilon": 0.05,
+        "train_return": 45.18118082010963
+      },
+      {
+        "round": 40,
+        "epsilon": 0.05,
+        "train_return": 64.6041353948259,
+        "success_rate": 0.79,
+        "collision_rate": 0.21,
+        "timeout_rate": 0.0,
+        "mean_return": 60.25990402314274,
+        "mean_steps_to_goal": 48.43037974683544,
+        "collision_with_obstacle": 0.01,
+        "collision_with_vehicle": 0.2,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 41,
+        "epsilon": 0.05,
+        "train_return": 48.2607314362113
+      },
+      {
+        "round": 42,
+        "epsilon": 0.05,
+        "train_return": 52.227262066423044
+      },
+      {
+        "round": 43,
+        "epsilon": 0.05,
+        "train_return": 54.66719571889456
+      },
+      {
+        "round": 44,
+        "epsilon": 0.05,
+        "train_return": 69.84976090077932
+      },
+      {
+        "round": 45,
+        "epsilon": 0.05,
+        "train_return": 40.38552033122881,
+        "success_rate": 0.76,
+        "collision_rate": 0.24,
+        "timeout_rate": 0.0,
+        "mean_return": 56.58756497396737,
+        "mean_steps_to_goal": 51.4078947368421,
+        "collision_with_obstacle": 0.02,
+        "collision_with_vehicle": 0.22,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 46,
+        "epsilon": 0.05,
+        "train_return": 71.59533224129991
+      },
+      {
+        "round": 47,
+        "epsilon": 0.05,
+        "train_return": 52.08771235925209
+      },
+      {
+        "round": 48,
+        "epsilon": 0.05,
+        "train_return": 51.0255402593757
+      },
+      {
+        "round": 49,
+        "epsilon": 0.05,
+        "train_return": 71.85969799470622
+      },
+      {
+        "round": 50,
+        "epsilon": 0.05,
+        "train_return": 65.19015382682993,
+        "success_rate": 0.83,
+        "collision_rate": 0.14,
+        "timeout_rate": 0.03,
+        "mean_return": 63.10451238163689,
+        "mean_steps_to_goal": 50.28915662650602,
+        "collision_with_obstacle": 0.02,
+        "collision_with_vehicle": 0.12,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 51,
+        "epsilon": 0.05,
+        "train_return": 59.41206207660338
+      },
+      {
+        "round": 52,
+        "epsilon": 0.05,
+        "train_return": 62.321689203497954
+      },
+      {
+        "round": 53,
+        "epsilon": 0.05,
+        "train_return": 53.218613633870454
+      },
+      {
+        "round": 54,
+        "epsilon": 0.05,
+        "train_return": 39.98356719386454
+      },
+      {
+        "round": 55,
+        "epsilon": 0.05,
+        "train_return": 40.572972933280596,
+        "success_rate": 0.82,
+        "collision_rate": 0.15,
+        "timeout_rate": 0.03,
+        "mean_return": 61.89623844036832,
+        "mean_steps_to_goal": 51.26829268292683,
+        "collision_with_obstacle": 0.03,
+        "collision_with_vehicle": 0.12,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 56,
+        "epsilon": 0.05,
+        "train_return": 74.24451865339263
+      },
+      {
+        "round": 57,
+        "epsilon": 0.05,
+        "train_return": 52.37137365028417
+      },
+      {
+        "round": 58,
+        "epsilon": 0.05,
+        "train_return": 55.81301135069225
+      },
+      {
+        "round": 59,
+        "epsilon": 0.05,
+        "train_return": 61.798695094338235
+      },
+      {
+        "round": 60,
+        "epsilon": 0.05,
+        "train_return": 47.26985141321396,
+        "success_rate": 0.74,
+        "collision_rate": 0.23,
+        "timeout_rate": 0.03,
+        "mean_return": 57.51374306505255,
+        "mean_steps_to_goal": 54.25675675675676,
+        "collision_with_obstacle": 0.03,
+        "collision_with_vehicle": 0.2,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      }
+    ],
+    "dp_fedavg_seed0": [
+      {
+        "round": 1,
+        "epsilon": 1.0,
+        "train_return": -26.27519863872148,
+        "mean_update_norm": 0.12167484760284424
+      },
+      {
+        "round": 2,
+        "epsilon": 0.968,
+        "train_return": -18.77615427890511,
+        "mean_update_norm": 1.2408147931098938
+      },
+      {
+        "round": 3,
+        "epsilon": 0.937,
+        "train_return": -14.210535640212278,
+        "mean_update_norm": 1.9226329326629639
+      },
+      {
+        "round": 4,
+        "epsilon": 0.905,
+        "train_return": -0.6902540865257226,
+        "mean_update_norm": 1.9918690919876099
+      },
+      {
+        "round": 5,
+        "epsilon": 0.873,
+        "train_return": -4.374706760711463,
+        "mean_update_norm": 1.7268731832504272,
+        "success_rate": 0.39,
+        "collision_rate": 0.55,
+        "timeout_rate": 0.06,
+        "mean_return": 32.70349050801844,
+        "mean_steps_to_goal": 47.23076923076923,
+        "collision_with_obstacle": 0.4,
+        "collision_with_vehicle": 0.14,
+        "collision_with_wall": 0.01,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 6,
+        "epsilon": 0.842,
+        "train_return": 16.204974487396736,
+        "mean_update_norm": 1.7909152030944824
+      },
+      {
+        "round": 7,
+        "epsilon": 0.81,
+        "train_return": 12.007594455685469,
+        "mean_update_norm": 1.667430853843689
+      },
+      {
+        "round": 8,
+        "epsilon": 0.778,
+        "train_return": 4.223410916862,
+        "mean_update_norm": 1.206082832813263
+      },
+      {
+        "round": 9,
+        "epsilon": 0.747,
+        "train_return": 14.815105926413283,
+        "mean_update_norm": 1.0834858417510986
+      },
+      {
+        "round": 10,
+        "epsilon": 0.715,
+        "train_return": 7.0540952654865885,
+        "mean_update_norm": 1.0944947242736816,
+        "success_rate": 0.6,
+        "collision_rate": 0.4,
+        "timeout_rate": 0.0,
+        "mean_return": 44.6075739453682,
+        "mean_steps_to_goal": 44.68333333333333,
+        "collision_with_obstacle": 0.26,
+        "collision_with_vehicle": 0.14,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 11,
+        "epsilon": 0.683,
+        "train_return": 19.085597412249157,
+        "mean_update_norm": 0.9666209816932678
+      },
+      {
+        "round": 12,
+        "epsilon": 0.652,
+        "train_return": 17.037582720482412,
+        "mean_update_norm": 0.9491842269897461
+      },
+      {
+        "round": 13,
+        "epsilon": 0.62,
+        "train_return": 33.85755200861798,
+        "mean_update_norm": 0.772094213962555
+      },
+      {
+        "round": 14,
+        "epsilon": 0.588,
+        "train_return": 38.10865412316634,
+        "mean_update_norm": 0.8303681015968323
+      },
+      {
+        "round": 15,
+        "epsilon": 0.557,
+        "train_return": 38.35395102526721,
+        "mean_update_norm": 0.8463431596755981,
+        "success_rate": 0.67,
+        "collision_rate": 0.33,
+        "timeout_rate": 0.0,
+        "mean_return": 49.167334040137504,
+        "mean_steps_to_goal": 44.61194029850746,
+        "collision_with_obstacle": 0.19,
+        "collision_with_vehicle": 0.14,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 16,
+        "epsilon": 0.525,
+        "train_return": 32.34402672242528,
+        "mean_update_norm": 0.6815236806869507
+      },
+      {
+        "round": 17,
+        "epsilon": 0.493,
+        "train_return": 56.94675416329119,
+        "mean_update_norm": 0.7111174583435058
+      },
+      {
+        "round": 18,
+        "epsilon": 0.462,
+        "train_return": 44.79764766178268,
+        "mean_update_norm": 0.6479366779327392
+      },
+      {
+        "round": 19,
+        "epsilon": 0.43,
+        "train_return": 36.19304738597712,
+        "mean_update_norm": 0.6282905459403991
+      },
+      {
+        "round": 20,
+        "epsilon": 0.398,
+        "train_return": 50.35823304323324,
+        "mean_update_norm": 0.6377889275550842,
+        "success_rate": 0.7,
+        "collision_rate": 0.3,
+        "timeout_rate": 0.0,
+        "mean_return": 51.66525652871889,
+        "mean_steps_to_goal": 44.371428571428574,
+        "collision_with_obstacle": 0.18,
+        "collision_with_vehicle": 0.12,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 21,
+        "epsilon": 0.367,
+        "train_return": 41.675427847045164,
+        "mean_update_norm": 0.5808128893375397
+      },
+      {
+        "round": 22,
+        "epsilon": 0.335,
+        "train_return": 27.452432284504173,
+        "mean_update_norm": 0.4824706256389618
+      },
+      {
+        "round": 23,
+        "epsilon": 0.303,
+        "train_return": 44.695714121005345,
+        "mean_update_norm": 0.5238038182258606
+      },
+      {
+        "round": 24,
+        "epsilon": 0.272,
+        "train_return": 49.68061982839524,
+        "mean_update_norm": 0.5846613109111786
+      },
+      {
+        "round": 25,
+        "epsilon": 0.24,
+        "train_return": 29.005067488188313,
+        "mean_update_norm": 0.45586317777633667,
+        "success_rate": 0.65,
+        "collision_rate": 0.35,
+        "timeout_rate": 0.0,
+        "mean_return": 49.670275787892315,
+        "mean_steps_to_goal": 44.292307692307695,
+        "collision_with_obstacle": 0.17,
+        "collision_with_vehicle": 0.18,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 26,
+        "epsilon": 0.208,
+        "train_return": 66.23350696604854,
+        "mean_update_norm": 0.5281188011169433
+      },
+      {
+        "round": 27,
+        "epsilon": 0.177,
+        "train_return": 39.002791414559276,
+        "mean_update_norm": 0.4378019094467163
+      },
+      {
+        "round": 28,
+        "epsilon": 0.145,
+        "train_return": 43.39545083660633,
+        "mean_update_norm": 0.43634060621261594
+      },
+      {
+        "round": 29,
+        "epsilon": 0.113,
+        "train_return": 62.76136337236968,
+        "mean_update_norm": 0.46009660363197324
+      },
+      {
+        "round": 30,
+        "epsilon": 0.082,
+        "train_return": 47.31280867803725,
+        "mean_update_norm": 0.4490420579910278,
+        "success_rate": 0.73,
+        "collision_rate": 0.27,
+        "timeout_rate": 0.0,
+        "mean_return": 54.165256154077504,
+        "mean_steps_to_goal": 48.273972602739725,
+        "collision_with_obstacle": 0.15,
+        "collision_with_vehicle": 0.12,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 31,
+        "epsilon": 0.05,
+        "train_return": 48.08134675219966,
+        "mean_update_norm": 0.42665374279022217
+      },
+      {
+        "round": 32,
+        "epsilon": 0.05,
+        "train_return": 40.08857250340031,
+        "mean_update_norm": 0.4061297535896301
+      },
+      {
+        "round": 33,
+        "epsilon": 0.05,
+        "train_return": 58.61670534826504,
+        "mean_update_norm": 0.4403549134731293
+      },
+      {
+        "round": 34,
+        "epsilon": 0.05,
+        "train_return": 49.20319715318425,
+        "mean_update_norm": 0.4558049201965332
+      },
+      {
+        "round": 35,
+        "epsilon": 0.05,
+        "train_return": 40.366813095322385,
+        "mean_update_norm": 0.3514990985393524,
+        "success_rate": 0.79,
+        "collision_rate": 0.21,
+        "timeout_rate": 0.0,
+        "mean_return": 59.27823957243481,
+        "mean_steps_to_goal": 46.43037974683544,
+        "collision_with_obstacle": 0.09,
+        "collision_with_vehicle": 0.12,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 36,
+        "epsilon": 0.05,
+        "train_return": 46.78464429032368,
+        "mean_update_norm": 0.4047173023223877
+      },
+      {
+        "round": 37,
+        "epsilon": 0.05,
+        "train_return": 51.87451946005846,
+        "mean_update_norm": 0.4076876938343048
+      },
+      {
+        "round": 38,
+        "epsilon": 0.05,
+        "train_return": 45.09536748476518,
+        "mean_update_norm": 0.3951232969760895
+      },
+      {
+        "round": 39,
+        "epsilon": 0.05,
+        "train_return": 53.02315799771653,
+        "mean_update_norm": 0.4084107279777527
+      },
+      {
+        "round": 40,
+        "epsilon": 0.05,
+        "train_return": 68.2734136731907,
+        "mean_update_norm": 0.4404821634292603,
+        "success_rate": 0.76,
+        "collision_rate": 0.24,
+        "timeout_rate": 0.0,
+        "mean_return": 56.3367163522529,
+        "mean_steps_to_goal": 45.6578947368421,
+        "collision_with_obstacle": 0.12,
+        "collision_with_vehicle": 0.12,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 41,
+        "epsilon": 0.05,
+        "train_return": 51.09939688278052,
+        "mean_update_norm": 0.3812405467033386
+      },
+      {
+        "round": 42,
+        "epsilon": 0.05,
+        "train_return": 52.40393432939114,
+        "mean_update_norm": 0.4120975732803345
+      },
+      {
+        "round": 43,
+        "epsilon": 0.05,
+        "train_return": 61.77537264053827,
+        "mean_update_norm": 0.41235817670822145
+      },
+      {
+        "round": 44,
+        "epsilon": 0.05,
+        "train_return": 39.50904297599336,
+        "mean_update_norm": 0.3380610704421997
+      },
+      {
+        "round": 45,
+        "epsilon": 0.05,
+        "train_return": 64.83601228838477,
+        "mean_update_norm": 0.3983743965625763,
+        "success_rate": 0.75,
+        "collision_rate": 0.25,
+        "timeout_rate": 0.0,
+        "mean_return": 56.83496694427522,
+        "mean_steps_to_goal": 50.72,
+        "collision_with_obstacle": 0.09,
+        "collision_with_vehicle": 0.16,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 46,
+        "epsilon": 0.05,
+        "train_return": 65.43596365498378,
+        "mean_update_norm": 0.41891102194786073
+      },
+      {
+        "round": 47,
+        "epsilon": 0.05,
+        "train_return": 63.38524304569389,
+        "mean_update_norm": 0.371504545211792
+      },
+      {
+        "round": 48,
+        "epsilon": 0.05,
+        "train_return": 48.92894663206923,
+        "mean_update_norm": 0.3746121168136597
+      },
+      {
+        "round": 49,
+        "epsilon": 0.05,
+        "train_return": 50.17404549199467,
+        "mean_update_norm": 0.3571897506713867
+      },
+      {
+        "round": 50,
+        "epsilon": 0.05,
+        "train_return": 67.77086458457633,
+        "mean_update_norm": 0.37811846733093263,
+        "success_rate": 0.79,
+        "collision_rate": 0.21,
+        "timeout_rate": 0.0,
+        "mean_return": 59.10983303542176,
+        "mean_steps_to_goal": 46.949367088607595,
+        "collision_with_obstacle": 0.05,
+        "collision_with_vehicle": 0.16,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 51,
+        "epsilon": 0.05,
+        "train_return": 71.42218897341905,
+        "mean_update_norm": 0.37696104049682616
+      },
+      {
+        "round": 52,
+        "epsilon": 0.05,
+        "train_return": 59.77020842721686,
+        "mean_update_norm": 0.33408966064453127
+      },
+      {
+        "round": 53,
+        "epsilon": 0.05,
+        "train_return": 62.57766759277632,
+        "mean_update_norm": 0.32834450006484983
+      },
+      {
+        "round": 54,
+        "epsilon": 0.05,
+        "train_return": 66.28940837768216,
+        "mean_update_norm": 0.38356839418411254
+      },
+      {
+        "round": 55,
+        "epsilon": 0.05,
+        "train_return": 64.37777433949135,
+        "mean_update_norm": 0.35855374932289125,
+        "success_rate": 0.79,
+        "collision_rate": 0.21,
+        "timeout_rate": 0.0,
+        "mean_return": 59.50689132361431,
+        "mean_steps_to_goal": 49.936708860759495,
+        "collision_with_obstacle": 0.04,
+        "collision_with_vehicle": 0.17,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 56,
+        "epsilon": 0.05,
+        "train_return": 62.72508039305297,
+        "mean_update_norm": 0.36433857679367065
+      },
+      {
+        "round": 57,
+        "epsilon": 0.05,
+        "train_return": 48.841184250079095,
+        "mean_update_norm": 0.33625268936157227
+      },
+      {
+        "round": 58,
+        "epsilon": 0.05,
+        "train_return": 54.74535774039492,
+        "mean_update_norm": 0.32062963843345643
+      },
+      {
+        "round": 59,
+        "epsilon": 0.05,
+        "train_return": 59.36538450391939,
+        "mean_update_norm": 0.34202197194099426
+      },
+      {
+        "round": 60,
+        "epsilon": 0.05,
+        "train_return": 67.80562620887842,
+        "mean_update_norm": 0.3679501175880432,
+        "success_rate": 0.76,
+        "collision_rate": 0.24,
+        "timeout_rate": 0.0,
+        "mean_return": 56.460432442298476,
+        "mean_steps_to_goal": 53.26315789473684,
+        "collision_with_obstacle": 0.02,
+        "collision_with_vehicle": 0.22,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      }
+    ],
+    "dp_fedavg_seed1": [
+      {
+        "round": 1,
+        "epsilon": 1.0,
+        "train_return": -17.520391283848344,
+        "mean_update_norm": 0.14275874495506286
+      },
+      {
+        "round": 2,
+        "epsilon": 0.968,
+        "train_return": -17.793774895040162,
+        "mean_update_norm": 1.107617437839508
+      },
+      {
+        "round": 3,
+        "epsilon": 0.937,
+        "train_return": -20.69725889658245,
+        "mean_update_norm": 1.5367321252822876
+      },
+      {
+        "round": 4,
+        "epsilon": 0.905,
+        "train_return": -6.688556142143594,
+        "mean_update_norm": 1.5760773181915284
+      },
+      {
+        "round": 5,
+        "epsilon": 0.873,
+        "train_return": 5.655360804428347,
+        "mean_update_norm": 1.3110120296478271,
+        "success_rate": 0.42,
+        "collision_rate": 0.53,
+        "timeout_rate": 0.05,
+        "mean_return": 29.833776733893465,
+        "mean_steps_to_goal": 46.23809523809524,
+        "collision_with_obstacle": 0.39,
+        "collision_with_vehicle": 0.14,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 6,
+        "epsilon": 0.842,
+        "train_return": 8.88029709882491,
+        "mean_update_norm": 1.5696722269058228
+      },
+      {
+        "round": 7,
+        "epsilon": 0.81,
+        "train_return": 13.97720188066208,
+        "mean_update_norm": 1.4443690538406373
+      },
+      {
+        "round": 8,
+        "epsilon": 0.778,
+        "train_return": 2.417210740114873,
+        "mean_update_norm": 1.3066874027252198
+      },
+      {
+        "round": 9,
+        "epsilon": 0.747,
+        "train_return": 9.849771729363903,
+        "mean_update_norm": 1.233668291568756
+      },
+      {
+        "round": 10,
+        "epsilon": 0.715,
+        "train_return": 16.401381632856403,
+        "mean_update_norm": 1.0219913482666017,
+        "success_rate": 0.61,
+        "collision_rate": 0.39,
+        "timeout_rate": 0.0,
+        "mean_return": 44.79209324516312,
+        "mean_steps_to_goal": 44.31147540983606,
+        "collision_with_obstacle": 0.29,
+        "collision_with_vehicle": 0.1,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 11,
+        "epsilon": 0.683,
+        "train_return": 10.640966959949582,
+        "mean_update_norm": 0.9916007161140442
+      },
+      {
+        "round": 12,
+        "epsilon": 0.652,
+        "train_return": 15.029142627314044,
+        "mean_update_norm": 0.9062949538230896
+      },
+      {
+        "round": 13,
+        "epsilon": 0.62,
+        "train_return": 29.81475458835096,
+        "mean_update_norm": 0.7717173457145691
+      },
+      {
+        "round": 14,
+        "epsilon": 0.588,
+        "train_return": 24.331168436841107,
+        "mean_update_norm": 0.6823927640914917
+      },
+      {
+        "round": 15,
+        "epsilon": 0.557,
+        "train_return": 31.52295252693972,
+        "mean_update_norm": 0.7798924565315246,
+        "success_rate": 0.7,
+        "collision_rate": 0.3,
+        "timeout_rate": 0.0,
+        "mean_return": 50.6378983825953,
+        "mean_steps_to_goal": 44.114285714285714,
+        "collision_with_obstacle": 0.22,
+        "collision_with_vehicle": 0.08,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 16,
+        "epsilon": 0.525,
+        "train_return": 51.60555079373298,
+        "mean_update_norm": 0.7161577701568603
+      },
+      {
+        "round": 17,
+        "epsilon": 0.493,
+        "train_return": 34.24398329150863,
+        "mean_update_norm": 0.6323095560073853
+      },
+      {
+        "round": 18,
+        "epsilon": 0.462,
+        "train_return": 33.20933780552587,
+        "mean_update_norm": 0.5769813656806946
+      },
+      {
+        "round": 19,
+        "epsilon": 0.43,
+        "train_return": 55.02602425547472,
+        "mean_update_norm": 0.6082306504249573
+      },
+      {
+        "round": 20,
+        "epsilon": 0.398,
+        "train_return": 39.52938070916765,
+        "mean_update_norm": 0.6045508921146393,
+        "success_rate": 0.72,
+        "collision_rate": 0.28,
+        "timeout_rate": 0.0,
+        "mean_return": 52.55366753195835,
+        "mean_steps_to_goal": 44.31944444444444,
+        "collision_with_obstacle": 0.22,
+        "collision_with_vehicle": 0.06,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 21,
+        "epsilon": 0.367,
+        "train_return": 27.296247612622878,
+        "mean_update_norm": 0.6445001304149628
+      },
+      {
+        "round": 22,
+        "epsilon": 0.335,
+        "train_return": 25.159019128209916,
+        "mean_update_norm": 0.5050125658512116
+      },
+      {
+        "round": 23,
+        "epsilon": 0.303,
+        "train_return": 63.92702212467169,
+        "mean_update_norm": 0.5930212497711181
+      },
+      {
+        "round": 24,
+        "epsilon": 0.272,
+        "train_return": 44.6461418266156,
+        "mean_update_norm": 0.4794797658920288
+      },
+      {
+        "round": 25,
+        "epsilon": 0.24,
+        "train_return": 40.47447076937727,
+        "mean_update_norm": 0.4404879450798035,
+        "success_rate": 0.71,
+        "collision_rate": 0.29,
+        "timeout_rate": 0.0,
+        "mean_return": 52.476566406893106,
+        "mean_steps_to_goal": 45.309859154929576,
+        "collision_with_obstacle": 0.15,
+        "collision_with_vehicle": 0.14,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 26,
+        "epsilon": 0.208,
+        "train_return": 38.24542896711889,
+        "mean_update_norm": 0.45038617849349977
+      },
+      {
+        "round": 27,
+        "epsilon": 0.177,
+        "train_return": 39.42825395401645,
+        "mean_update_norm": 0.4621495485305786
+      },
+      {
+        "round": 28,
+        "epsilon": 0.145,
+        "train_return": 40.5893114511884,
+        "mean_update_norm": 0.4742793083190918
+      },
+      {
+        "round": 29,
+        "epsilon": 0.113,
+        "train_return": 41.61699053714983,
+        "mean_update_norm": 0.4340175807476044
+      },
+      {
+        "round": 30,
+        "epsilon": 0.082,
+        "train_return": 58.64151539425365,
+        "mean_update_norm": 0.466003555059433,
+        "success_rate": 0.75,
+        "collision_rate": 0.25,
+        "timeout_rate": 0.0,
+        "mean_return": 55.52289149305274,
+        "mean_steps_to_goal": 46.8,
+        "collision_with_obstacle": 0.13,
+        "collision_with_vehicle": 0.12,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 31,
+        "epsilon": 0.05,
+        "train_return": 53.65384502816014,
+        "mean_update_norm": 0.44367154240608214
+      },
+      {
+        "round": 32,
+        "epsilon": 0.05,
+        "train_return": 57.95267425255539,
+        "mean_update_norm": 0.46242130994796754
+      },
+      {
+        "round": 33,
+        "epsilon": 0.05,
+        "train_return": 67.84016428127264,
+        "mean_update_norm": 0.5206240892410279
+      },
+      {
+        "round": 34,
+        "epsilon": 0.05,
+        "train_return": 67.58937330956881,
+        "mean_update_norm": 0.511457484960556
+      },
+      {
+        "round": 35,
+        "epsilon": 0.05,
+        "train_return": 51.29645383134484,
+        "mean_update_norm": 0.4591601610183716,
+        "success_rate": 0.76,
+        "collision_rate": 0.24,
+        "timeout_rate": 0.0,
+        "mean_return": 57.595240671708744,
+        "mean_steps_to_goal": 50.03947368421053,
+        "collision_with_obstacle": 0.04,
+        "collision_with_vehicle": 0.2,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 36,
+        "epsilon": 0.05,
+        "train_return": 61.88802055370373,
+        "mean_update_norm": 0.4688986361026764
+      },
+      {
+        "round": 37,
+        "epsilon": 0.05,
+        "train_return": 64.07820506285255,
+        "mean_update_norm": 0.509200143814087
+      },
+      {
+        "round": 38,
+        "epsilon": 0.05,
+        "train_return": 52.21750705826562,
+        "mean_update_norm": 0.43339844346046447
+      },
+      {
+        "round": 39,
+        "epsilon": 0.05,
+        "train_return": 53.387170384521596,
+        "mean_update_norm": 0.40650089383125304
+      },
+      {
+        "round": 40,
+        "epsilon": 0.05,
+        "train_return": 59.29548064665869,
+        "mean_update_norm": 0.4392365574836731,
+        "success_rate": 0.84,
+        "collision_rate": 0.16,
+        "timeout_rate": 0.0,
+        "mean_return": 62.21584313148822,
+        "mean_steps_to_goal": 48.214285714285715,
+        "collision_with_obstacle": 0.02,
+        "collision_with_vehicle": 0.14,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 41,
+        "epsilon": 0.05,
+        "train_return": 51.235125657124435,
+        "mean_update_norm": 0.39676459431648253
+      },
+      {
+        "round": 42,
+        "epsilon": 0.05,
+        "train_return": 56.522716407959045,
+        "mean_update_norm": 0.4070538401603699
+      },
+      {
+        "round": 43,
+        "epsilon": 0.05,
+        "train_return": 55.104036058827,
+        "mean_update_norm": 0.36384491324424745
+      },
+      {
+        "round": 44,
+        "epsilon": 0.05,
+        "train_return": 56.387341552522656,
+        "mean_update_norm": 0.38963533043861387
+      },
+      {
+        "round": 45,
+        "epsilon": 0.05,
+        "train_return": 44.66760631074819,
+        "mean_update_norm": 0.3359585881233215,
+        "success_rate": 0.77,
+        "collision_rate": 0.23,
+        "timeout_rate": 0.0,
+        "mean_return": 57.704800622969636,
+        "mean_steps_to_goal": 53.285714285714285,
+        "collision_with_obstacle": 0.03,
+        "collision_with_vehicle": 0.2,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 46,
+        "epsilon": 0.05,
+        "train_return": 49.59454834174054,
+        "mean_update_norm": 0.3517749190330505
+      },
+      {
+        "round": 47,
+        "epsilon": 0.05,
+        "train_return": 55.618505554875206,
+        "mean_update_norm": 0.35640201568603513
+      },
+      {
+        "round": 48,
+        "epsilon": 0.05,
+        "train_return": 55.24919654116578,
+        "mean_update_norm": 0.3884706437587738
+      },
+      {
+        "round": 49,
+        "epsilon": 0.05,
+        "train_return": 65.64551607311392,
+        "mean_update_norm": 0.37775912284851076
+      },
+      {
+        "round": 50,
+        "epsilon": 0.05,
+        "train_return": 37.836198274077226,
+        "mean_update_norm": 0.3606980323791504,
+        "success_rate": 0.79,
+        "collision_rate": 0.21,
+        "timeout_rate": 0.0,
+        "mean_return": 59.041209695972356,
+        "mean_steps_to_goal": 46.53164556962025,
+        "collision_with_obstacle": 0.01,
+        "collision_with_vehicle": 0.2,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 51,
+        "epsilon": 0.05,
+        "train_return": 76.12327849217691,
+        "mean_update_norm": 0.39707123637199404
+      },
+      {
+        "round": 52,
+        "epsilon": 0.05,
+        "train_return": 60.25636425952738,
+        "mean_update_norm": 0.3887132227420807
+      },
+      {
+        "round": 53,
+        "epsilon": 0.05,
+        "train_return": 62.10956043926999,
+        "mean_update_norm": 0.3722167432308197
+      },
+      {
+        "round": 54,
+        "epsilon": 0.05,
+        "train_return": 52.90533801050236,
+        "mean_update_norm": 0.3521189033985138
+      },
+      {
+        "round": 55,
+        "epsilon": 0.05,
+        "train_return": 61.377182899368925,
+        "mean_update_norm": 0.3748674333095551,
+        "success_rate": 0.68,
+        "collision_rate": 0.32,
+        "timeout_rate": 0.0,
+        "mean_return": 52.6922629300908,
+        "mean_steps_to_goal": 47.0,
+        "collision_with_obstacle": 0.02,
+        "collision_with_vehicle": 0.3,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 56,
+        "epsilon": 0.05,
+        "train_return": 50.93075303761288,
+        "mean_update_norm": 0.35561972856521606
+      },
+      {
+        "round": 57,
+        "epsilon": 0.05,
+        "train_return": 33.03745504313459,
+        "mean_update_norm": 0.28402264714241027
+      },
+      {
+        "round": 58,
+        "epsilon": 0.05,
+        "train_return": 58.330579758668314,
+        "mean_update_norm": 0.35188576579093933
+      },
+      {
+        "round": 59,
+        "epsilon": 0.05,
+        "train_return": 55.468856678031926,
+        "mean_update_norm": 0.32627069354057314
+      },
+      {
+        "round": 60,
+        "epsilon": 0.05,
+        "train_return": 55.05081657329574,
+        "mean_update_norm": 0.31152273416519166,
+        "success_rate": 0.78,
+        "collision_rate": 0.22,
+        "timeout_rate": 0.0,
+        "mean_return": 59.49423933371836,
+        "mean_steps_to_goal": 49.282051282051285,
+        "collision_with_obstacle": 0.02,
+        "collision_with_vehicle": 0.2,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      }
+    ],
+    "dp_fedavg_seed2": [
+      {
+        "round": 1,
+        "epsilon": 1.0,
+        "train_return": -19.89335741199223,
+        "mean_update_norm": 0.0
+      },
+      {
+        "round": 2,
+        "epsilon": 0.968,
+        "train_return": -4.6254120421873575,
+        "mean_update_norm": 1.2523205637931825
+      },
+      {
+        "round": 3,
+        "epsilon": 0.937,
+        "train_return": -6.256326954601597,
+        "mean_update_norm": 1.7750039577484131
+      },
+      {
+        "round": 4,
+        "epsilon": 0.905,
+        "train_return": -13.158473151211608,
+        "mean_update_norm": 1.923663115501404
+      },
+      {
+        "round": 5,
+        "epsilon": 0.873,
+        "train_return": -5.233756630582987,
+        "mean_update_norm": 1.5031627655029296,
+        "success_rate": 0.52,
+        "collision_rate": 0.47,
+        "timeout_rate": 0.01,
+        "mean_return": 38.925233585235546,
+        "mean_steps_to_goal": 51.69230769230769,
+        "collision_with_obstacle": 0.24,
+        "collision_with_vehicle": 0.2,
+        "collision_with_wall": 0.03,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 6,
+        "epsilon": 0.842,
+        "train_return": 16.160984326635177,
+        "mean_update_norm": 1.6624088525772094
+      },
+      {
+        "round": 7,
+        "epsilon": 0.81,
+        "train_return": 14.976146429605919,
+        "mean_update_norm": 1.437539529800415
+      },
+      {
+        "round": 8,
+        "epsilon": 0.778,
+        "train_return": 20.80514853184771,
+        "mean_update_norm": 1.3541352510452271
+      },
+      {
+        "round": 9,
+        "epsilon": 0.747,
+        "train_return": 27.735831564827823,
+        "mean_update_norm": 1.3874189138412476
+      },
+      {
+        "round": 10,
+        "epsilon": 0.715,
+        "train_return": 14.339921637104515,
+        "mean_update_norm": 1.0807414770126342,
+        "success_rate": 0.68,
+        "collision_rate": 0.32,
+        "timeout_rate": 0.0,
+        "mean_return": 51.436564992661154,
+        "mean_steps_to_goal": 44.588235294117645,
+        "collision_with_obstacle": 0.16,
+        "collision_with_vehicle": 0.16,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 11,
+        "epsilon": 0.683,
+        "train_return": 30.45215335572139,
+        "mean_update_norm": 1.1950175046920777
+      },
+      {
+        "round": 12,
+        "epsilon": 0.652,
+        "train_return": 26.660415916484393,
+        "mean_update_norm": 1.0453534722328186
+      },
+      {
+        "round": 13,
+        "epsilon": 0.62,
+        "train_return": 43.56366677176363,
+        "mean_update_norm": 0.9193881273269653
+      },
+      {
+        "round": 14,
+        "epsilon": 0.588,
+        "train_return": 51.6352033024809,
+        "mean_update_norm": 0.9187473297119141
+      },
+      {
+        "round": 15,
+        "epsilon": 0.557,
+        "train_return": 51.27866004171374,
+        "mean_update_norm": 0.8288739562034607,
+        "success_rate": 0.7,
+        "collision_rate": 0.3,
+        "timeout_rate": 0.0,
+        "mean_return": 51.18361463932742,
+        "mean_steps_to_goal": 44.08571428571429,
+        "collision_with_obstacle": 0.2,
+        "collision_with_vehicle": 0.1,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 16,
+        "epsilon": 0.525,
+        "train_return": 52.375383543177314,
+        "mean_update_norm": 0.8584260463714599
+      },
+      {
+        "round": 17,
+        "epsilon": 0.493,
+        "train_return": 35.0384659646564,
+        "mean_update_norm": 0.6473006844520569
+      },
+      {
+        "round": 18,
+        "epsilon": 0.462,
+        "train_return": 41.16437734963062,
+        "mean_update_norm": 0.6628297209739685
+      },
+      {
+        "round": 19,
+        "epsilon": 0.43,
+        "train_return": 46.772966596871356,
+        "mean_update_norm": 0.657721221446991
+      },
+      {
+        "round": 20,
+        "epsilon": 0.398,
+        "train_return": 40.13478230498731,
+        "mean_update_norm": 0.5918656587600708,
+        "success_rate": 0.75,
+        "collision_rate": 0.25,
+        "timeout_rate": 0.0,
+        "mean_return": 56.08539190907453,
+        "mean_steps_to_goal": 44.92,
+        "collision_with_obstacle": 0.13,
+        "collision_with_vehicle": 0.12,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 21,
+        "epsilon": 0.367,
+        "train_return": 51.52949212306024,
+        "mean_update_norm": 0.5976263642311096
+      },
+      {
+        "round": 22,
+        "epsilon": 0.335,
+        "train_return": 51.52119445136438,
+        "mean_update_norm": 0.5495865345001221
+      },
+      {
+        "round": 23,
+        "epsilon": 0.303,
+        "train_return": 61.32351189785016,
+        "mean_update_norm": 0.545821875333786
+      },
+      {
+        "round": 24,
+        "epsilon": 0.272,
+        "train_return": 54.31349376889896,
+        "mean_update_norm": 0.5548761069774628
+      },
+      {
+        "round": 25,
+        "epsilon": 0.24,
+        "train_return": 37.8285383832282,
+        "mean_update_norm": 0.4616235911846161,
+        "success_rate": 0.73,
+        "collision_rate": 0.27,
+        "timeout_rate": 0.0,
+        "mean_return": 55.487432835814104,
+        "mean_steps_to_goal": 47.0,
+        "collision_with_obstacle": 0.11,
+        "collision_with_vehicle": 0.16,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 26,
+        "epsilon": 0.208,
+        "train_return": 57.613032691429055,
+        "mean_update_norm": 0.5067893922328949
+      },
+      {
+        "round": 27,
+        "epsilon": 0.177,
+        "train_return": 53.89038982743708,
+        "mean_update_norm": 0.5111448705196381
+      },
+      {
+        "round": 28,
+        "epsilon": 0.145,
+        "train_return": 62.46161172373297,
+        "mean_update_norm": 0.527019453048706
+      },
+      {
+        "round": 29,
+        "epsilon": 0.113,
+        "train_return": 46.0026756724886,
+        "mean_update_norm": 0.4691026985645294
+      },
+      {
+        "round": 30,
+        "epsilon": 0.082,
+        "train_return": 61.950856050466236,
+        "mean_update_norm": 0.5058549225330353,
+        "success_rate": 0.77,
+        "collision_rate": 0.23,
+        "timeout_rate": 0.0,
+        "mean_return": 58.9770821957053,
+        "mean_steps_to_goal": 47.01298701298701,
+        "collision_with_obstacle": 0.07,
+        "collision_with_vehicle": 0.16,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 31,
+        "epsilon": 0.05,
+        "train_return": 68.44530701294231,
+        "mean_update_norm": 0.4911622941493988
+      },
+      {
+        "round": 32,
+        "epsilon": 0.05,
+        "train_return": 54.12907867329195,
+        "mean_update_norm": 0.4269241690635681
+      },
+      {
+        "round": 33,
+        "epsilon": 0.05,
+        "train_return": 33.38929076140436,
+        "mean_update_norm": 0.39257975220680236
+      },
+      {
+        "round": 34,
+        "epsilon": 0.05,
+        "train_return": 56.13713478931847,
+        "mean_update_norm": 0.43618102073669435
+      },
+      {
+        "round": 35,
+        "epsilon": 0.05,
+        "train_return": 64.81426433358963,
+        "mean_update_norm": 0.4893825650215149,
+        "success_rate": 0.7,
+        "collision_rate": 0.3,
+        "timeout_rate": 0.0,
+        "mean_return": 53.10019711793792,
+        "mean_steps_to_goal": 50.07142857142857,
+        "collision_with_obstacle": 0.08,
+        "collision_with_vehicle": 0.22,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 36,
+        "epsilon": 0.05,
+        "train_return": 56.11195853079359,
+        "mean_update_norm": 0.3921119272708893
+      },
+      {
+        "round": 37,
+        "epsilon": 0.05,
+        "train_return": 57.97124289845427,
+        "mean_update_norm": 0.4294253051280975
+      },
+      {
+        "round": 38,
+        "epsilon": 0.05,
+        "train_return": 76.47669527324615,
+        "mean_update_norm": 0.4778157949447632
+      },
+      {
+        "round": 39,
+        "epsilon": 0.05,
+        "train_return": 34.800439405371435,
+        "mean_update_norm": 0.384332948923111
+      },
+      {
+        "round": 40,
+        "epsilon": 0.05,
+        "train_return": 62.23009763425605,
+        "mean_update_norm": 0.4248968780040741,
+        "success_rate": 0.81,
+        "collision_rate": 0.19,
+        "timeout_rate": 0.0,
+        "mean_return": 60.46114815407382,
+        "mean_steps_to_goal": 49.58024691358025,
+        "collision_with_obstacle": 0.01,
+        "collision_with_vehicle": 0.18,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 41,
+        "epsilon": 0.05,
+        "train_return": 66.57361234657776,
+        "mean_update_norm": 0.4528976380825043
+      },
+      {
+        "round": 42,
+        "epsilon": 0.05,
+        "train_return": 52.35547593842881,
+        "mean_update_norm": 0.43437225818634034
+      },
+      {
+        "round": 43,
+        "epsilon": 0.05,
+        "train_return": 55.128931936346156,
+        "mean_update_norm": 0.4062492668628693
+      },
+      {
+        "round": 44,
+        "epsilon": 0.05,
+        "train_return": 55.46878112962489,
+        "mean_update_norm": 0.4153632879257202
+      },
+      {
+        "round": 45,
+        "epsilon": 0.05,
+        "train_return": 59.04561419255722,
+        "mean_update_norm": 0.3787718653678894,
+        "success_rate": 0.8,
+        "collision_rate": 0.2,
+        "timeout_rate": 0.0,
+        "mean_return": 60.15488113609587,
+        "mean_steps_to_goal": 49.4125,
+        "collision_with_obstacle": 0.02,
+        "collision_with_vehicle": 0.18,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 46,
+        "epsilon": 0.05,
+        "train_return": 52.397107054247556,
+        "mean_update_norm": 0.38045828938484194
+      },
+      {
+        "round": 47,
+        "epsilon": 0.05,
+        "train_return": 43.09418616696882,
+        "mean_update_norm": 0.3458721339702606
+      },
+      {
+        "round": 48,
+        "epsilon": 0.05,
+        "train_return": 63.188975435650605,
+        "mean_update_norm": 0.3855912506580353
+      },
+      {
+        "round": 49,
+        "epsilon": 0.05,
+        "train_return": 72.87147574451907,
+        "mean_update_norm": 0.3900429129600525
+      },
+      {
+        "round": 50,
+        "epsilon": 0.05,
+        "train_return": 29.535958949911095,
+        "mean_update_norm": 0.31908294558525085,
+        "success_rate": 0.77,
+        "collision_rate": 0.23,
+        "timeout_rate": 0.0,
+        "mean_return": 58.45050633995732,
+        "mean_steps_to_goal": 50.51948051948052,
+        "collision_with_obstacle": 0.03,
+        "collision_with_vehicle": 0.2,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 51,
+        "epsilon": 0.05,
+        "train_return": 46.59698980480122,
+        "mean_update_norm": 0.3573448121547699
+      },
+      {
+        "round": 52,
+        "epsilon": 0.05,
+        "train_return": 54.268623517515756,
+        "mean_update_norm": 0.38134852051734924
+      },
+      {
+        "round": 53,
+        "epsilon": 0.05,
+        "train_return": 54.56877148437004,
+        "mean_update_norm": 0.39743070006370546
+      },
+      {
+        "round": 54,
+        "epsilon": 0.05,
+        "train_return": 47.02736209201006,
+        "mean_update_norm": 0.3514601945877075
+      },
+      {
+        "round": 55,
+        "epsilon": 0.05,
+        "train_return": 72.94541401353199,
+        "mean_update_norm": 0.350022691488266,
+        "success_rate": 0.77,
+        "collision_rate": 0.23,
+        "timeout_rate": 0.0,
+        "mean_return": 56.76561662583539,
+        "mean_steps_to_goal": 52.298701298701296,
+        "collision_with_obstacle": 0.04,
+        "collision_with_vehicle": 0.18,
+        "collision_with_wall": 0.01,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 56,
+        "epsilon": 0.05,
+        "train_return": 60.58800501954975,
+        "mean_update_norm": 0.3560722291469574
+      },
+      {
+        "round": 57,
+        "epsilon": 0.05,
+        "train_return": 49.45323444260284,
+        "mean_update_norm": 0.3232532858848572
+      },
+      {
+        "round": 58,
+        "epsilon": 0.05,
+        "train_return": 40.85426672347045,
+        "mean_update_norm": 0.31930222511291506
+      },
+      {
+        "round": 59,
+        "epsilon": 0.05,
+        "train_return": 50.9587220403133,
+        "mean_update_norm": 0.34794245958328246
+      },
+      {
+        "round": 60,
+        "epsilon": 0.05,
+        "train_return": 39.93087120037526,
+        "mean_update_norm": 0.29771569073200227,
+        "success_rate": 0.76,
+        "collision_rate": 0.24,
+        "timeout_rate": 0.0,
+        "mean_return": 57.64563261166928,
+        "mean_steps_to_goal": 49.13157894736842,
+        "collision_with_obstacle": 0.05,
+        "collision_with_vehicle": 0.18,
+        "collision_with_wall": 0.01,
+        "vehicle_episodes": 100
+      }
+    ],
+    "local_seed0": [
+      {
+        "round": 1,
+        "epsilon": 1.0,
+        "train_return": -26.27519863872148
+      },
+      {
+        "round": 2,
+        "epsilon": 0.968,
+        "train_return": -18.13635876309102
+      },
+      {
+        "round": 3,
+        "epsilon": 0.937,
+        "train_return": -19.70516276615478
+      },
+      {
+        "round": 4,
+        "epsilon": 0.905,
+        "train_return": 5.561685282659407
+      },
+      {
+        "round": 5,
+        "epsilon": 0.873,
+        "train_return": 3.063979640247514,
+        "success_rate": 0.26,
+        "collision_rate": 0.62,
+        "timeout_rate": 0.12,
+        "mean_return": 18.337226788277402,
+        "mean_steps_to_goal": 60.38461538461539,
+        "collision_with_obstacle": 0.39,
+        "collision_with_vehicle": 0.15,
+        "collision_with_wall": 0.08,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 6,
+        "epsilon": 0.842,
+        "train_return": 16.61552670324842
+      },
+      {
+        "round": 7,
+        "epsilon": 0.81,
+        "train_return": 10.681979767966551
+      },
+      {
+        "round": 8,
+        "epsilon": 0.778,
+        "train_return": 8.55593721739424
+      },
+      {
+        "round": 9,
+        "epsilon": 0.747,
+        "train_return": 18.45383878800009
+      },
+      {
+        "round": 10,
+        "epsilon": 0.715,
+        "train_return": 18.292886759181663,
+        "success_rate": 0.7,
+        "collision_rate": 0.3,
+        "timeout_rate": 0.0,
+        "mean_return": 51.521181112391204,
+        "mean_steps_to_goal": 45.17142857142857,
+        "collision_with_obstacle": 0.24,
+        "collision_with_vehicle": 0.06,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 11,
+        "epsilon": 0.683,
+        "train_return": 13.97577758266513
+      },
+      {
+        "round": 12,
+        "epsilon": 0.652,
+        "train_return": 24.501915616410162
+      },
+      {
+        "round": 13,
+        "epsilon": 0.62,
+        "train_return": 24.70663247598956
+      },
+      {
+        "round": 14,
+        "epsilon": 0.588,
+        "train_return": 44.0832728696303
+      },
+      {
+        "round": 15,
+        "epsilon": 0.557,
+        "train_return": 37.8399711273955,
+        "success_rate": 0.62,
+        "collision_rate": 0.38,
+        "timeout_rate": 0.0,
+        "mean_return": 45.19404376644015,
+        "mean_steps_to_goal": 44.79032258064516,
+        "collision_with_obstacle": 0.22,
+        "collision_with_vehicle": 0.16,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 16,
+        "epsilon": 0.525,
+        "train_return": 24.177537441432168
+      },
+      {
+        "round": 17,
+        "epsilon": 0.493,
+        "train_return": 44.525999347462005
+      },
+      {
+        "round": 18,
+        "epsilon": 0.462,
+        "train_return": 47.52474515317008
+      },
+      {
+        "round": 19,
+        "epsilon": 0.43,
+        "train_return": 31.62192364218645
+      },
+      {
+        "round": 20,
+        "epsilon": 0.398,
+        "train_return": 61.001154796484236,
+        "success_rate": 0.68,
+        "collision_rate": 0.32,
+        "timeout_rate": 0.0,
+        "mean_return": 50.596312677421814,
+        "mean_steps_to_goal": 45.029411764705884,
+        "collision_with_obstacle": 0.2,
+        "collision_with_vehicle": 0.12,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 21,
+        "epsilon": 0.367,
+        "train_return": 39.397768279033095
+      },
+      {
+        "round": 22,
+        "epsilon": 0.335,
+        "train_return": 26.493836607939254
+      },
+      {
+        "round": 23,
+        "epsilon": 0.303,
+        "train_return": 55.18358978147929
+      },
+      {
+        "round": 24,
+        "epsilon": 0.272,
+        "train_return": 46.32348094309952
+      },
+      {
+        "round": 25,
+        "epsilon": 0.24,
+        "train_return": 33.635120326360145,
+        "success_rate": 0.64,
+        "collision_rate": 0.36,
+        "timeout_rate": 0.0,
+        "mean_return": 46.35382533884098,
+        "mean_steps_to_goal": 44.28125,
+        "collision_with_obstacle": 0.22,
+        "collision_with_vehicle": 0.14,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 26,
+        "epsilon": 0.208,
+        "train_return": 50.04046789846228
+      },
+      {
+        "round": 27,
+        "epsilon": 0.177,
+        "train_return": 35.90101473718921
+      },
+      {
+        "round": 28,
+        "epsilon": 0.145,
+        "train_return": 27.924530033549917
+      },
+      {
+        "round": 29,
+        "epsilon": 0.113,
+        "train_return": 52.82818294992515
+      },
+      {
+        "round": 30,
+        "epsilon": 0.082,
+        "train_return": 31.407935235201148,
+        "success_rate": 0.68,
+        "collision_rate": 0.32,
+        "timeout_rate": 0.0,
+        "mean_return": 49.72407628353641,
+        "mean_steps_to_goal": 44.161764705882355,
+        "collision_with_obstacle": 0.2,
+        "collision_with_vehicle": 0.12,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 31,
+        "epsilon": 0.05,
+        "train_return": 53.24303810560766
+      },
+      {
+        "round": 32,
+        "epsilon": 0.05,
+        "train_return": 48.618584653431505
+      },
+      {
+        "round": 33,
+        "epsilon": 0.05,
+        "train_return": 48.98937186568511
+      },
+      {
+        "round": 34,
+        "epsilon": 0.05,
+        "train_return": 48.27036467491805
+      },
+      {
+        "round": 35,
+        "epsilon": 0.05,
+        "train_return": 29.13813900752478,
+        "success_rate": 0.68,
+        "collision_rate": 0.32,
+        "timeout_rate": 0.0,
+        "mean_return": 50.14155632627619,
+        "mean_steps_to_goal": 45.029411764705884,
+        "collision_with_obstacle": 0.2,
+        "collision_with_vehicle": 0.12,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 36,
+        "epsilon": 0.05,
+        "train_return": 39.47841018520606
+      },
+      {
+        "round": 37,
+        "epsilon": 0.05,
+        "train_return": 58.90358479754456
+      },
+      {
+        "round": 38,
+        "epsilon": 0.05,
+        "train_return": 53.14698910766784
+      },
+      {
+        "round": 39,
+        "epsilon": 0.05,
+        "train_return": 22.85589222657339
+      },
+      {
+        "round": 40,
+        "epsilon": 0.05,
+        "train_return": 63.54096628343299,
+        "success_rate": 0.69,
+        "collision_rate": 0.31,
+        "timeout_rate": 0.0,
+        "mean_return": 51.55774389290673,
+        "mean_steps_to_goal": 44.768115942028984,
+        "collision_with_obstacle": 0.17,
+        "collision_with_vehicle": 0.14,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 41,
+        "epsilon": 0.05,
+        "train_return": 27.211059425398712
+      },
+      {
+        "round": 42,
+        "epsilon": 0.05,
+        "train_return": 40.29928717229826
+      },
+      {
+        "round": 43,
+        "epsilon": 0.05,
+        "train_return": 38.02022543203202
+      },
+      {
+        "round": 44,
+        "epsilon": 0.05,
+        "train_return": 41.349231633547845
+      },
+      {
+        "round": 45,
+        "epsilon": 0.05,
+        "train_return": 57.7174471478754,
+        "success_rate": 0.7,
+        "collision_rate": 0.3,
+        "timeout_rate": 0.0,
+        "mean_return": 52.42492380020631,
+        "mean_steps_to_goal": 44.9,
+        "collision_with_obstacle": 0.14,
+        "collision_with_vehicle": 0.16,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 46,
+        "epsilon": 0.05,
+        "train_return": 53.82881363010966
+      },
+      {
+        "round": 47,
+        "epsilon": 0.05,
+        "train_return": 53.712860165257005
+      },
+      {
+        "round": 48,
+        "epsilon": 0.05,
+        "train_return": 48.67790950032261
+      },
+      {
+        "round": 49,
+        "epsilon": 0.05,
+        "train_return": 52.64711035349561
+      },
+      {
+        "round": 50,
+        "epsilon": 0.05,
+        "train_return": 50.550672946699585,
+        "success_rate": 0.73,
+        "collision_rate": 0.27,
+        "timeout_rate": 0.0,
+        "mean_return": 53.6613337898576,
+        "mean_steps_to_goal": 44.863013698630134,
+        "collision_with_obstacle": 0.15,
+        "collision_with_vehicle": 0.12,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 51,
+        "epsilon": 0.05,
+        "train_return": 63.03371617066053
+      },
+      {
+        "round": 52,
+        "epsilon": 0.05,
+        "train_return": 52.535295237104094
+      },
+      {
+        "round": 53,
+        "epsilon": 0.05,
+        "train_return": 37.31690662442706
+      },
+      {
+        "round": 54,
+        "epsilon": 0.05,
+        "train_return": 55.978801646440594
+      },
+      {
+        "round": 55,
+        "epsilon": 0.05,
+        "train_return": 54.816156100295494,
+        "success_rate": 0.73,
+        "collision_rate": 0.27,
+        "timeout_rate": 0.0,
+        "mean_return": 55.49207777377378,
+        "mean_steps_to_goal": 45.64383561643836,
+        "collision_with_obstacle": 0.15,
+        "collision_with_vehicle": 0.12,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 56,
+        "epsilon": 0.05,
+        "train_return": 57.09651537512739
+      },
+      {
+        "round": 57,
+        "epsilon": 0.05,
+        "train_return": 70.12876585044432
+      },
+      {
+        "round": 58,
+        "epsilon": 0.05,
+        "train_return": 44.20280498181236
+      },
+      {
+        "round": 59,
+        "epsilon": 0.05,
+        "train_return": 39.83160275235617
+      },
+      {
+        "round": 60,
+        "epsilon": 0.05,
+        "train_return": 57.05310185107712,
+        "success_rate": 0.77,
+        "collision_rate": 0.23,
+        "timeout_rate": 0.0,
+        "mean_return": 57.638827352823135,
+        "mean_steps_to_goal": 45.27272727272727,
+        "collision_with_obstacle": 0.09,
+        "collision_with_vehicle": 0.14,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      }
+    ],
+    "local_seed1": [
+      {
+        "round": 1,
+        "epsilon": 1.0,
+        "train_return": -17.520391283848344
+      },
+      {
+        "round": 2,
+        "epsilon": 0.968,
+        "train_return": -10.979983521708832
+      },
+      {
+        "round": 3,
+        "epsilon": 0.937,
+        "train_return": -10.424443727816106
+      },
+      {
+        "round": 4,
+        "epsilon": 0.905,
+        "train_return": -8.728670431827291
+      },
+      {
+        "round": 5,
+        "epsilon": 0.873,
+        "train_return": 1.8781266966189534,
+        "success_rate": 0.35,
+        "collision_rate": 0.61,
+        "timeout_rate": 0.04,
+        "mean_return": 24.92036696025796,
+        "mean_steps_to_goal": 44.542857142857144,
+        "collision_with_obstacle": 0.36,
+        "collision_with_vehicle": 0.15,
+        "collision_with_wall": 0.1,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 6,
+        "epsilon": 0.842,
+        "train_return": 8.288313800646575
+      },
+      {
+        "round": 7,
+        "epsilon": 0.81,
+        "train_return": 9.17859124329795
+      },
+      {
+        "round": 8,
+        "epsilon": 0.778,
+        "train_return": 20.102683170183447
+      },
+      {
+        "round": 9,
+        "epsilon": 0.747,
+        "train_return": 17.86717786490917
+      },
+      {
+        "round": 10,
+        "epsilon": 0.715,
+        "train_return": 7.787203913927079,
+        "success_rate": 0.58,
+        "collision_rate": 0.42,
+        "timeout_rate": 0.0,
+        "mean_return": 42.89726299995047,
+        "mean_steps_to_goal": 44.810344827586206,
+        "collision_with_obstacle": 0.3,
+        "collision_with_vehicle": 0.12,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 11,
+        "epsilon": 0.683,
+        "train_return": 28.26666049180591
+      },
+      {
+        "round": 12,
+        "epsilon": 0.652,
+        "train_return": 33.75323664912527
+      },
+      {
+        "round": 13,
+        "epsilon": 0.62,
+        "train_return": 38.00197084527463
+      },
+      {
+        "round": 14,
+        "epsilon": 0.588,
+        "train_return": 36.5193379620517
+      },
+      {
+        "round": 15,
+        "epsilon": 0.557,
+        "train_return": 26.76094162008182,
+        "success_rate": 0.67,
+        "collision_rate": 0.32,
+        "timeout_rate": 0.01,
+        "mean_return": 48.84484093062536,
+        "mean_steps_to_goal": 44.507462686567166,
+        "collision_with_obstacle": 0.2,
+        "collision_with_vehicle": 0.12,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 16,
+        "epsilon": 0.525,
+        "train_return": 29.362817122901713
+      },
+      {
+        "round": 17,
+        "epsilon": 0.493,
+        "train_return": 24.699854076762367
+      },
+      {
+        "round": 18,
+        "epsilon": 0.462,
+        "train_return": 35.030816900745656
+      },
+      {
+        "round": 19,
+        "epsilon": 0.43,
+        "train_return": 60.72338649288286
+      },
+      {
+        "round": 20,
+        "epsilon": 0.398,
+        "train_return": 39.70466315404823,
+        "success_rate": 0.63,
+        "collision_rate": 0.36,
+        "timeout_rate": 0.01,
+        "mean_return": 47.5821156961839,
+        "mean_steps_to_goal": 44.80952380952381,
+        "collision_with_obstacle": 0.18,
+        "collision_with_vehicle": 0.18,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 21,
+        "epsilon": 0.367,
+        "train_return": 37.42750814723161
+      },
+      {
+        "round": 22,
+        "epsilon": 0.335,
+        "train_return": 30.611355546181827
+      },
+      {
+        "round": 23,
+        "epsilon": 0.303,
+        "train_return": 54.53328671044826
+      },
+      {
+        "round": 24,
+        "epsilon": 0.272,
+        "train_return": 41.29491427946681
+      },
+      {
+        "round": 25,
+        "epsilon": 0.24,
+        "train_return": 37.58054216988384,
+        "success_rate": 0.71,
+        "collision_rate": 0.29,
+        "timeout_rate": 0.0,
+        "mean_return": 52.04926617469566,
+        "mean_steps_to_goal": 44.971830985915496,
+        "collision_with_obstacle": 0.17,
+        "collision_with_vehicle": 0.12,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 26,
+        "epsilon": 0.208,
+        "train_return": 24.354120823073515
+      },
+      {
+        "round": 27,
+        "epsilon": 0.177,
+        "train_return": 48.53823592512248
+      },
+      {
+        "round": 28,
+        "epsilon": 0.145,
+        "train_return": 36.7979290039589
+      },
+      {
+        "round": 29,
+        "epsilon": 0.113,
+        "train_return": 59.72626075826896
+      },
+      {
+        "round": 30,
+        "epsilon": 0.082,
+        "train_return": 57.190253787798184,
+        "success_rate": 0.74,
+        "collision_rate": 0.26,
+        "timeout_rate": 0.0,
+        "mean_return": 55.55341215043751,
+        "mean_steps_to_goal": 44.972972972972975,
+        "collision_with_obstacle": 0.14,
+        "collision_with_vehicle": 0.12,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 31,
+        "epsilon": 0.05,
+        "train_return": 40.940428669207414
+      },
+      {
+        "round": 32,
+        "epsilon": 0.05,
+        "train_return": 62.93659608166976
+      },
+      {
+        "round": 33,
+        "epsilon": 0.05,
+        "train_return": 51.19253736358757
+      },
+      {
+        "round": 34,
+        "epsilon": 0.05,
+        "train_return": 50.62822524840012
+      },
+      {
+        "round": 35,
+        "epsilon": 0.05,
+        "train_return": 47.512958494356525,
+        "success_rate": 0.72,
+        "collision_rate": 0.28,
+        "timeout_rate": 0.0,
+        "mean_return": 54.64569105755029,
+        "mean_steps_to_goal": 45.22222222222222,
+        "collision_with_obstacle": 0.12,
+        "collision_with_vehicle": 0.16,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 36,
+        "epsilon": 0.05,
+        "train_return": 51.02619802846263
+      },
+      {
+        "round": 37,
+        "epsilon": 0.05,
+        "train_return": 62.967599709021556
+      },
+      {
+        "round": 38,
+        "epsilon": 0.05,
+        "train_return": 52.5378651908948
+      },
+      {
+        "round": 39,
+        "epsilon": 0.05,
+        "train_return": 65.34692033249884
+      },
+      {
+        "round": 40,
+        "epsilon": 0.05,
+        "train_return": 52.088160302924614,
+        "success_rate": 0.73,
+        "collision_rate": 0.26,
+        "timeout_rate": 0.01,
+        "mean_return": 55.50294922598128,
+        "mean_steps_to_goal": 44.83561643835616,
+        "collision_with_obstacle": 0.12,
+        "collision_with_vehicle": 0.14,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 41,
+        "epsilon": 0.05,
+        "train_return": 41.29094815873541
+      },
+      {
+        "round": 42,
+        "epsilon": 0.05,
+        "train_return": 34.24499466281074
+      },
+      {
+        "round": 43,
+        "epsilon": 0.05,
+        "train_return": 50.799829935065155
+      },
+      {
+        "round": 44,
+        "epsilon": 0.05,
+        "train_return": 50.177537188492714
+      },
+      {
+        "round": 45,
+        "epsilon": 0.05,
+        "train_return": 44.941124274581675,
+        "success_rate": 0.74,
+        "collision_rate": 0.26,
+        "timeout_rate": 0.0,
+        "mean_return": 56.47099752258,
+        "mean_steps_to_goal": 44.972972972972975,
+        "collision_with_obstacle": 0.08,
+        "collision_with_vehicle": 0.18,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 46,
+        "epsilon": 0.05,
+        "train_return": 47.446860345732425
+      },
+      {
+        "round": 47,
+        "epsilon": 0.05,
+        "train_return": 60.53225971932213
+      },
+      {
+        "round": 48,
+        "epsilon": 0.05,
+        "train_return": 40.16001343112439
+      },
+      {
+        "round": 49,
+        "epsilon": 0.05,
+        "train_return": 44.24110142476663
+      },
+      {
+        "round": 50,
+        "epsilon": 0.05,
+        "train_return": 57.22168003099505,
+        "success_rate": 0.76,
+        "collision_rate": 0.24,
+        "timeout_rate": 0.0,
+        "mean_return": 57.82609099438836,
+        "mean_steps_to_goal": 45.31578947368421,
+        "collision_with_obstacle": 0.04,
+        "collision_with_vehicle": 0.2,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 51,
+        "epsilon": 0.05,
+        "train_return": 48.82002086965367
+      },
+      {
+        "round": 52,
+        "epsilon": 0.05,
+        "train_return": 63.813445470241525
+      },
+      {
+        "round": 53,
+        "epsilon": 0.05,
+        "train_return": 59.04997766008601
+      },
+      {
+        "round": 54,
+        "epsilon": 0.05,
+        "train_return": 53.75868888884628
+      },
+      {
+        "round": 55,
+        "epsilon": 0.05,
+        "train_return": 55.18810075186582,
+        "success_rate": 0.76,
+        "collision_rate": 0.23,
+        "timeout_rate": 0.01,
+        "mean_return": 58.22222093277335,
+        "mean_steps_to_goal": 45.9078947368421,
+        "collision_with_obstacle": 0.07,
+        "collision_with_vehicle": 0.16,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 56,
+        "epsilon": 0.05,
+        "train_return": 74.26084535466507
+      },
+      {
+        "round": 57,
+        "epsilon": 0.05,
+        "train_return": 41.461351734555016
+      },
+      {
+        "round": 58,
+        "epsilon": 0.05,
+        "train_return": 56.095632421396054
+      },
+      {
+        "round": 59,
+        "epsilon": 0.05,
+        "train_return": 41.33012941587949
+      },
+      {
+        "round": 60,
+        "epsilon": 0.05,
+        "train_return": 53.733140835491945,
+        "success_rate": 0.75,
+        "collision_rate": 0.25,
+        "timeout_rate": 0.0,
+        "mean_return": 56.85315319854257,
+        "mean_steps_to_goal": 45.346666666666664,
+        "collision_with_obstacle": 0.07,
+        "collision_with_vehicle": 0.18,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      }
+    ],
+    "local_seed2": [
+      {
+        "round": 1,
+        "epsilon": 1.0,
+        "train_return": -19.89335741199223
+      },
+      {
+        "round": 2,
+        "epsilon": 0.968,
+        "train_return": -18.511748069637296
+      },
+      {
+        "round": 3,
+        "epsilon": 0.937,
+        "train_return": -18.771727086613343
+      },
+      {
+        "round": 4,
+        "epsilon": 0.905,
+        "train_return": -10.225449888309717
+      },
+      {
+        "round": 5,
+        "epsilon": 0.873,
+        "train_return": 6.164124925991928,
+        "success_rate": 0.43,
+        "collision_rate": 0.51,
+        "timeout_rate": 0.06,
+        "mean_return": 35.361965080432064,
+        "mean_steps_to_goal": 75.02325581395348,
+        "collision_with_obstacle": 0.27,
+        "collision_with_vehicle": 0.2,
+        "collision_with_wall": 0.04,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 6,
+        "epsilon": 0.842,
+        "train_return": 6.806407723594263
+      },
+      {
+        "round": 7,
+        "epsilon": 0.81,
+        "train_return": -1.9269902122269438
+      },
+      {
+        "round": 8,
+        "epsilon": 0.778,
+        "train_return": 18.428067016011727
+      },
+      {
+        "round": 9,
+        "epsilon": 0.747,
+        "train_return": 17.109774186935585
+      },
+      {
+        "round": 10,
+        "epsilon": 0.715,
+        "train_return": 20.541413027053448,
+        "success_rate": 0.66,
+        "collision_rate": 0.34,
+        "timeout_rate": 0.0,
+        "mean_return": 48.93169576555971,
+        "mean_steps_to_goal": 45.84848484848485,
+        "collision_with_obstacle": 0.26,
+        "collision_with_vehicle": 0.08,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 11,
+        "epsilon": 0.683,
+        "train_return": 33.323382819156784
+      },
+      {
+        "round": 12,
+        "epsilon": 0.652,
+        "train_return": 27.92446764392274
+      },
+      {
+        "round": 13,
+        "epsilon": 0.62,
+        "train_return": 27.123390200858314
+      },
+      {
+        "round": 14,
+        "epsilon": 0.588,
+        "train_return": 23.256175150186753
+      },
+      {
+        "round": 15,
+        "epsilon": 0.557,
+        "train_return": 43.13860043928338,
+        "success_rate": 0.67,
+        "collision_rate": 0.33,
+        "timeout_rate": 0.0,
+        "mean_return": 49.61851676518985,
+        "mean_steps_to_goal": 45.850746268656714,
+        "collision_with_obstacle": 0.19,
+        "collision_with_vehicle": 0.14,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 16,
+        "epsilon": 0.525,
+        "train_return": 31.947111203133442
+      },
+      {
+        "round": 17,
+        "epsilon": 0.493,
+        "train_return": 27.83900596670186
+      },
+      {
+        "round": 18,
+        "epsilon": 0.462,
+        "train_return": 35.156030272195736
+      },
+      {
+        "round": 19,
+        "epsilon": 0.43,
+        "train_return": 50.03621086225223
+      },
+      {
+        "round": 20,
+        "epsilon": 0.398,
+        "train_return": 44.12302632035377,
+        "success_rate": 0.67,
+        "collision_rate": 0.33,
+        "timeout_rate": 0.0,
+        "mean_return": 48.899014708445904,
+        "mean_steps_to_goal": 44.46268656716418,
+        "collision_with_obstacle": 0.25,
+        "collision_with_vehicle": 0.08,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 21,
+        "epsilon": 0.367,
+        "train_return": 41.05647822416698
+      },
+      {
+        "round": 22,
+        "epsilon": 0.335,
+        "train_return": 38.09914721678167
+      },
+      {
+        "round": 23,
+        "epsilon": 0.303,
+        "train_return": 53.71736110791875
+      },
+      {
+        "round": 24,
+        "epsilon": 0.272,
+        "train_return": 49.7642723849247
+      },
+      {
+        "round": 25,
+        "epsilon": 0.24,
+        "train_return": 36.55538721281628,
+        "success_rate": 0.73,
+        "collision_rate": 0.27,
+        "timeout_rate": 0.0,
+        "mean_return": 53.47578324248272,
+        "mean_steps_to_goal": 44.602739726027394,
+        "collision_with_obstacle": 0.19,
+        "collision_with_vehicle": 0.08,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 26,
+        "epsilon": 0.208,
+        "train_return": 37.83036838602275
+      },
+      {
+        "round": 27,
+        "epsilon": 0.177,
+        "train_return": 33.51340593628896
+      },
+      {
+        "round": 28,
+        "epsilon": 0.145,
+        "train_return": 44.57826392640515
+      },
+      {
+        "round": 29,
+        "epsilon": 0.113,
+        "train_return": 47.49975891354649
+      },
+      {
+        "round": 30,
+        "epsilon": 0.082,
+        "train_return": 54.210205821405786,
+        "success_rate": 0.7,
+        "collision_rate": 0.3,
+        "timeout_rate": 0.0,
+        "mean_return": 52.81050381752851,
+        "mean_steps_to_goal": 44.82857142857143,
+        "collision_with_obstacle": 0.18,
+        "collision_with_vehicle": 0.12,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 31,
+        "epsilon": 0.05,
+        "train_return": 42.47002439292458
+      },
+      {
+        "round": 32,
+        "epsilon": 0.05,
+        "train_return": 38.34364127650236
+      },
+      {
+        "round": 33,
+        "epsilon": 0.05,
+        "train_return": 39.409138692806785
+      },
+      {
+        "round": 34,
+        "epsilon": 0.05,
+        "train_return": 61.64931442599433
+      },
+      {
+        "round": 35,
+        "epsilon": 0.05,
+        "train_return": 49.80527101441597,
+        "success_rate": 0.71,
+        "collision_rate": 0.29,
+        "timeout_rate": 0.0,
+        "mean_return": 52.89292096247154,
+        "mean_steps_to_goal": 44.87323943661972,
+        "collision_with_obstacle": 0.19,
+        "collision_with_vehicle": 0.1,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 36,
+        "epsilon": 0.05,
+        "train_return": 50.61316828277583
+      },
+      {
+        "round": 37,
+        "epsilon": 0.05,
+        "train_return": 32.85606235929202
+      },
+      {
+        "round": 38,
+        "epsilon": 0.05,
+        "train_return": 57.66336846027601
+      },
+      {
+        "round": 39,
+        "epsilon": 0.05,
+        "train_return": 45.24497358408601
+      },
+      {
+        "round": 40,
+        "epsilon": 0.05,
+        "train_return": 51.40667215807673,
+        "success_rate": 0.74,
+        "collision_rate": 0.26,
+        "timeout_rate": 0.0,
+        "mean_return": 55.5259722485915,
+        "mean_steps_to_goal": 45.554054054054056,
+        "collision_with_obstacle": 0.18,
+        "collision_with_vehicle": 0.08,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 41,
+        "epsilon": 0.05,
+        "train_return": 60.079197230554804
+      },
+      {
+        "round": 42,
+        "epsilon": 0.05,
+        "train_return": 52.39010535553098
+      },
+      {
+        "round": 43,
+        "epsilon": 0.05,
+        "train_return": 40.28298270079927
+      },
+      {
+        "round": 44,
+        "epsilon": 0.05,
+        "train_return": 45.39110961986007
+      },
+      {
+        "round": 45,
+        "epsilon": 0.05,
+        "train_return": 30.931377636373508,
+        "success_rate": 0.72,
+        "collision_rate": 0.28,
+        "timeout_rate": 0.0,
+        "mean_return": 53.89169845319775,
+        "mean_steps_to_goal": 45.09722222222222,
+        "collision_with_obstacle": 0.16,
+        "collision_with_vehicle": 0.12,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 46,
+        "epsilon": 0.05,
+        "train_return": 70.57541416373667
+      },
+      {
+        "round": 47,
+        "epsilon": 0.05,
+        "train_return": 33.907070806684594
+      },
+      {
+        "round": 48,
+        "epsilon": 0.05,
+        "train_return": 50.44905274418803
+      },
+      {
+        "round": 49,
+        "epsilon": 0.05,
+        "train_return": 59.57829850765605
+      },
+      {
+        "round": 50,
+        "epsilon": 0.05,
+        "train_return": 49.365434379192685,
+        "success_rate": 0.74,
+        "collision_rate": 0.26,
+        "timeout_rate": 0.0,
+        "mean_return": 55.77729719278359,
+        "mean_steps_to_goal": 45.108108108108105,
+        "collision_with_obstacle": 0.12,
+        "collision_with_vehicle": 0.14,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 51,
+        "epsilon": 0.05,
+        "train_return": 53.17866979121075
+      },
+      {
+        "round": 52,
+        "epsilon": 0.05,
+        "train_return": 41.365675612073396
+      },
+      {
+        "round": 53,
+        "epsilon": 0.05,
+        "train_return": 42.275950267740214
+      },
+      {
+        "round": 54,
+        "epsilon": 0.05,
+        "train_return": 53.884927859855814
+      },
+      {
+        "round": 55,
+        "epsilon": 0.05,
+        "train_return": 42.177435757887245,
+        "success_rate": 0.71,
+        "collision_rate": 0.29,
+        "timeout_rate": 0.0,
+        "mean_return": 54.3074843199733,
+        "mean_steps_to_goal": 45.070422535211264,
+        "collision_with_obstacle": 0.13,
+        "collision_with_vehicle": 0.16,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      },
+      {
+        "round": 56,
+        "epsilon": 0.05,
+        "train_return": 65.11102208095447
+      },
+      {
+        "round": 57,
+        "epsilon": 0.05,
+        "train_return": 43.56090189553021
+      },
+      {
+        "round": 58,
+        "epsilon": 0.05,
+        "train_return": 58.0412390763561
+      },
+      {
+        "round": 59,
+        "epsilon": 0.05,
+        "train_return": 68.87624570914001
+      },
+      {
+        "round": 60,
+        "epsilon": 0.05,
+        "train_return": 45.932937625392036,
+        "success_rate": 0.71,
+        "collision_rate": 0.29,
+        "timeout_rate": 0.0,
+        "mean_return": 53.92554944055577,
+        "mean_steps_to_goal": 45.08450704225352,
+        "collision_with_obstacle": 0.15,
+        "collision_with_vehicle": 0.14,
+        "collision_with_wall": 0.0,
+        "vehicle_episodes": 100
+      }
+    ]
+  }
+}
